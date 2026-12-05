@@ -108,10 +108,34 @@ supersedes or amends relationship is recorded on both sides.
   results. State which checks were not run and why an area is unaffected.
 - All required checks must pass before merge. Do not create a release tag or
   publish a package to test a pull request.
-- Review applies to the exact head of the pull request. A material change to
-  source, tests, dependencies, workflows, generated files, or evidence requires
-  a new review, and a green check does not replace inspecting the affected
-  contract.
+
+### Review Requirements
+
+Review applies to the exact head of the pull request. An approval does not
+carry forward across a material change to source, tests, dependencies,
+workflows, generated files, or evidence.
+
+The reviewer checks, as applicable:
+
+- whether the change solves the stated problem without unrelated surface;
+- public API compatibility and package impact;
+- behavior on every supported platform and version;
+- positive, negative, and regression test coverage;
+- input handling, trust boundaries, privacy, dependency, and release
+  implications;
+- performance and allocation impact on hot paths;
+- documentation, decision record, changelog, and operational consistency; and
+- whether the supplied validation evidence was produced by the reviewed
+  commit.
+
+A pull request is acceptable only when every applicable required check passes,
+the pull request template has no pending row, requested changes and findings
+are resolved, and the reviewer records approval for the current head. A green
+check or machine-generated confidence does not replace inspecting the affected
+contract.
+
+The roles and the limits of review by a single maintainer are recorded in
+[Project Governance](GOVERNANCE.md).
 
 ## Issues
 
