@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Upgrade the CLI, browser runtime and workflow pins to Sourcefield v0.2.0.
+- Add Tabular, Graph, workflows and Scim to the orbital layout and share project artwork.
+- Show maintained NuGet majors and framework targets in six compact cards. Keep planned
+  Scim entries separate from published packages in the diagram and both READMEs.
 - Check that the published commit still heads the default branch before deploying Pages.
 
 ## Previous profile updates

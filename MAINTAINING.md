@@ -1,6 +1,6 @@
 # Maintenance
 
-Edit doka-labs facts in `config/organization.toml`. Keep profile placement, radii, weights, rendering,
+Edit doka-labs facts in `config/organization.toml`. Keep profile placement, radii, curves, rendering,
 collection, and presentation settings in `config/profile.toml`. Its local import brings the canonical
 manifest into the organization profile. Edit neither generated SVG/JSON nor managed README sections
 as the content source.
@@ -46,11 +46,23 @@ existing archive/index bytes; allowed live generation applies rolling retention.
 block scheduled publication; investigate source status instead of deleting warnings or treating
 fallback observations as current.
 
+## Release lines
+
+Keep `release_policy = true` in each NuGet family's `family_info` table. The family and its
+public project share an ID. Maintain active package majors and branch targets in the project
+repository. A multi-target branch still represents one release line. Never copy observed
+versions into this manifest. The existing workflow token covers the public policy reads.
+
+Scim starts with planned IDs. After publication, verify the owner, detected package links
+and counts in both READMEs and the SVG. Move confirmed entries into `packages` to retain
+their links independently of future discovery. Preserve the package IDs used by the badges.
+See [release line behavior](SOURCES.md) for the pinned generator contract.
+
 ## Repository caption
 
 The canonical manifest owns `repository_caption = { source = "selected-projects" }`.
-The organization hub shows `3 public / 1 private repos` in SVG text and its accessible label.
-This counts the four curated projects, including the private, unlinked RelationalLab; it is not
+The organization hub shows `7 public / 1 private repos` in SVG text and its accessible label.
+This counts the eight curated projects, including the private, unlinked RelationalLab; it is not
 an account inventory and needs no token for private repositories. Both profiles import this
 same caption setting. Labels and the suffix can be edited in the manifest without another
 Sourcefield release once all importers support the field.

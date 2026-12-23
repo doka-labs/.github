@@ -20,9 +20,11 @@ These links explain the contracts; successful local or hosted execution requires
 | Package version list resource | [NuGet PackageBaseAddress](https://learn.microsoft.com/en-us/nuget/api/package-base-address-resource) |
 
 Organization descriptions, project status, private summaries, and maintainer attribution are approved
-authored facts in `config/organization.toml`. The owner-approved updates include NestedSet,
-SafeMigrations SQLite and SQL Server adapters, three NuGet columns, and the built-in safe motif.
-Package links identify published registry entries; their current versions and counts are collected.
+authored facts in `config/organization.toml`. Public release policies select maintained majors.
+The collector reads each branch's declared framework targets and checks package versions against
+NuGet. The [doka-labs inventory](https://www.nuget.org/profiles/doka-labs) counts published IDs.
+Scim plans are shown separately. See the [validation report](VALIDATION-REPORT.md) for the
+observations made during this upgrade.
 
 The [SQL Server package](https://www.nuget.org/packages/Doka.EntityFrameworkCore.SafeMigrations.SqlServer/)
 and its [official flat-container version list](https://api.nuget.org/v3-flatcontainer/doka.entityframeworkcore.safemigrations.sqlserver/index.json)

@@ -3,14 +3,14 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
 
-from test_consumer_contract import APPROVED_PROJECT_LAYOUT, ROOT, SQL_SERVER_PACKAGE, read_toml
-
+from test_consumer_contract import FAMILIES, PROJECT_CENTERS, ROOT, SQL_SERVER_PACKAGE, read_toml
 
 READMES = ("README.md", "profile/README.md")
 REPLAY_INPUTS = {
@@ -249,28 +249,122 @@ class ReleasedGenerationTests(unittest.TestCase):
         for relative in READMES:
             self.assertIn(summary, (self.root / relative).read_text(encoding="utf-8"))
 
-    def test_generated_layout_preserves_approved_projects_and_sql_server_fifth_row(self):
-        """Authored anchors remain effective after import namespacing and released generation."""
+    def test_generated_orbits_and_compact_provider_links_match_the_manifest(self):
+        """The shared artwork and the two rows of compact families survive namespacing."""
         # Arrange
-        profile = read_toml(self.root / "config/profile.toml")
-        organization = read_toml(self.root / "config/organization.toml")
-        publication = next(item for item in organization["publications"] if item["id"] == "safe-migrations")
+        centers = {f"project:doka-labs/{name}": point for name, point in PROJECT_CENTERS.items()}
 
         # Act
         state = self._generate()
 
         # Assert
         nodes = {node["id"]: node for node in state["nodes"]}
-        self.assertEqual(project_layout(state), APPROVED_PROJECT_LAYOUT)
-        for identifier, anchor in profile["layout"]["overrides"].items():
-            self.assertEqual([nodes[identifier]["x"], nodes[identifier]["y"]], anchor, identifier)
-        package = nodes[f"package:{SQL_SERVER_PACKAGE}"]
-        self.assertEqual(package["surface_label"], "SQL Server")
-        self.assertEqual([package["x"], package["y"]], [666.0, 1372.0])
-        ordered = sorted(publication["packages"], key=lambda item: nodes[f"package:{item['id']}"]["y"])
-        self.assertEqual(ordered[4]["id"], SQL_SERVER_PACKAGE)
-        self.assertEqual(nodes["project:doka-labs/safe-migrations"]["icon"], "builtin:database-safe")
-        self.assertGreaterEqual(state["canvas"]["height"], profile["render"]["height"])
+        hub = nodes["domain:doka-labs"]
+        self.assertEqual(hub["icon"], "doka-labs/doka-hub")
+        self.assertEqual(hub["repository_caption"], "7 public / 1 private repos")
+        self.assertEqual([hub["x"], hub["y"], hub["radius"]], [900, 599, 95])
+        self.assertEqual(project_layout(state), {key: (point, 68, 0.5) for key, point in centers.items()})
+        for key in centers:
+            self.assertEqual(nodes[key]["icon"], key.removeprefix("project:"))
+            self.assertIn(nodes[key]["icon"], state["icons"])
+
+        cards = [nodes[f"publication:doka-labs/{name}"] for name in FAMILIES]
+        self.assertEqual([card["x"] for card in cards], [114, 684, 1254] * 2)
+        self.assertEqual(len({card["y"] for card in cards[:3]}), 1)
+        self.assertEqual(len({card["y"] for card in cards[3:]}), 1)
+        self.assertLess(cards[0]["y"], cards[3]["y"])
+        self.assertEqual(nodes[f"package:{SQL_SERVER_PACKAGE}"]["url"],
+                         f"https://www.nuget.org/packages/{SQL_SERVER_PACKAGE}/")
+
+    def _set_release_fixture(self):
+        """Supply fixed observations independent of the last scheduled refresh or future Scim releases."""
+        path = self.root / "assets/source-snapshot.json"
+        capture = read_json(path)
+        organization = read_toml(self.root / "config/organization.toml")
+        packages = {family["id"]: family["packages"] for family in organization["publications"]}
+
+        def line(family, major, targets):
+            """Model one stable version shared by every member of this family."""
+            versions = {item["id"].lower(): f"{major}.0.7" for item in packages[family]}
+
+            return {"major": major, "frameworks": targets, "versions": versions}
+
+        capture["packages"] = [
+            {"owner": "doka-labs", "id": item["id"], "version": "1.0.7" if key == "tabular" else "11.0.7",
+             "url": item["url"]}
+            for key, members in packages.items() for item in members
+        ]
+
+        capture["release_lines"] = {
+            "doka-labs/Doka.EntityFrameworkCore.MySql": [line("mysql", 11, [11]), line("mysql", 10, [10])],
+            "doka-labs/Doka.Tabular": [line("tabular", 1, [10, 11])],
+            "doka-labs/Doka.Scim": [line("scim", 10, [10])],
+        }
+
+        path.write_text(json.dumps(capture) + "\n", encoding="utf-8")
+        # Only the disposable fixture owns these synthetic bytes. Never adopt a changed real capture.
+        (self.root / ".sourcefield-owned.json").unlink()
+
+    def test_distinct_majors_and_shared_targets_do_not_duplicate_packages(self):
+        """Two MySql lines and one multi-target Tabular line keep the same package inventory."""
+        # Arrange
+        self._set_release_fixture()
+
+        # Act
+        state = self._generate("--adopt-existing")
+
+        # Assert
+        self.assertEqual(state["stats"]["package_count"], 22)
+        for theme in ("dark", "light", "static"):
+            svg = ET.parse(self.root / f"assets/sourcefield.{theme}.svg")
+            links = {a.get("href") for a in svg.findall(".//{*}a")}
+            self.assertIn("https://www.nuget.org/packages/Doka.EntityFrameworkCore.MySql/11.0.7/", links)
+            self.assertIn("https://www.nuget.org/packages/Doka.EntityFrameworkCore.MySql/10.0.7/", links)
+            self.assertIn("https://www.nuget.org/packages/Doka.Tabular/1.0.7/", links)
+            targets = [text.text for text in svg.findall(".//{*}text[@data-part='framework']")]
+            self.assertEqual(targets.count(".NET 10 / 11"), 1)
+
+    def test_unpublished_scim_has_no_registry_link_or_version(self):
+        """The project remains accessible even while all nine packages are plans."""
+        # Arrange
+        self._set_release_fixture()
+
+        # Act
+        state = self._generate("--adopt-existing")
+
+        # Assert
+        self.assertFalse(any("scim" in package["id"].lower() for package in state["packages"]))
+        svg = ET.parse(self.root / "assets/sourcefield.dark.svg")
+        versions = [item.text for item in svg.findall(".//{*}text[@data-part='version']")]
+        self.assertIn("Planned", versions)
+        for link in svg.findall(".//{*}a"):
+            href = link.get("href", "").lower()
+            self.assertFalse("nuget.org/packages/" in href and "scim" in href)
+
+        for relative in READMES:
+            readme = (self.root / relative).read_text(encoding="utf-8")
+            self.assertIn("[Doka.Scim](https://github.com/doka-labs/Doka.Scim)", readme)
+            self.assertIn("Doka.Scim (planned)", readme)
+            self.assertNotIn("nuget.org/packages/Doka.Scim", readme)
+
+    def test_hidden_project_cannot_supply_a_public_release_policy(self):
+        """Reject an invalid policy before replacing a valid publication."""
+        # Arrange
+        self._generate()
+        outputs = self._owned_outputs()
+        path = self.root / "config/organization.toml"
+        text = path.read_text(encoding="utf-8")
+        header, mysql, following = text.split("[[projects]]", 2)
+        hidden = mysql.replace("show_in_readme = true", "show_in_readme = false", 1)
+        path.write_text("[[projects]]".join((header, hidden, following)), encoding="utf-8")
+
+        # Act
+        result = self._command()
+
+        # Assert
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("mysql requires a visible public project", result.stderr)
+        self.assertEqual(self._owned_outputs(), outputs)
 
     def test_locked_replay_uses_captured_import_and_restores_missing_outputs(self):
         """Replay reproduces captured content even if the current local organization was edited."""

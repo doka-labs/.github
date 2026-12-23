@@ -10,7 +10,7 @@ release `v0.2.0`, source commit `d37833bdb0d7b23127aed065c83fbe8e8c345ee5`.
 | Surface | Owner and purpose |
 | --- | --- |
 | `config/organization.toml` | Canonical public doka-labs facts: projects, technologies, publications, packages, icons, and maintainer attribution |
-| `config/profile.toml` | Organization presentation, local manifest import, collection policy, placement, radii, and weights |
+| `config/profile.toml` | Organization presentation, local manifest import, collection policy, placement, radii, and curved connections |
 | `sourcefield.lock.json` | Matched immutable native CLI and browser release identities and archive digests |
 | `.github/workflows/` | Consumer validation, refresh schedule, repository publication, and Pages deployment |
 | `assets/` and generated `docs/` text | Captured inputs, ownership inventory, current state, rendered output, and retained history |
@@ -22,10 +22,17 @@ are edited once in that manifest; the profile keeps its own layout. The maintain
 [kdominic89](https://github.com/kdominic89), Administrator & Core Maintainer. Approved private-project
 summaries remain public editorial content, without private repository URLs or implementation details.
 
-Package discovery is scoped to doka-labs and the configured NuGet families. The three publication
-columns retain full package identities in links and use presentation labels where configured.
-Versions and package counts come from collection; they are not authored constants. SafeMigrations
-uses the built-in `database-safe` icon selected by the canonical manifest.
+The manifest shares the hub, eight project orbits, provider badges and package artwork.
+The organization profile selects compact cards in two rows of three. Sourcefield places
+the cards below the project field and expands each row to fit its tallest family.
+
+Each family reads active majors from the public project's `.github/release-policy.json`
+and framework targets from each active branch's `Directory.Build.props`. NuGet supplies
+stable versions per major for the configured owner. MySql, SafeMigrations and NestedSet
+can show separate EF Core lines. Tabular can target two frameworks on one package line.
+Counts use distinct package IDs. Scim plans have no NuGet destination or version until
+a verified publication is observed. Both READMEs keep the unversioned package links.
+The workflows project has no package feed. RelationalLab has no repository link or policy read.
 
 ## Generation and publication
 

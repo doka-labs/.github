@@ -1,18 +1,23 @@
 """Protect approved organization content without requiring an installed generator."""
 
-from pathlib import Path
 import tomllib
 import unittest
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SQL_SERVER_PACKAGE = "Doka.EntityFrameworkCore.SafeMigrations.SqlServer"
-APPROVED_PROJECT_LAYOUT = {
-    "project:doka-labs/mysql": ([470.0, 345.0], 48.0, 0.8),
-    "project:doka-labs/nested-set": ([1280.0, 685.0], 48.0, 0.8),
-    "project:doka-labs/relational-lab": ([520.0, 685.0], 42.0, 0.8),
-    "project:doka-labs/safe-migrations": ([1330.0, 345.0], 51.0, 0.8),
+PROJECT_CENTERS = {
+    "mysql": [390, 375],
+    "safe-migrations": [900, 300],
+    "nested-set": [1410, 375],
+    "tabular": [194, 607],
+    "graph": [1606, 607],
+    "workflows": [390, 846],
+    "scim": [900, 904],
+    "relational-lab": [1410, 846],
 }
+
+FAMILIES = ["mysql", "safe-migrations", "nested-set", "tabular", "graph", "scim"]
 
 
 def read_toml(path):
@@ -68,43 +73,74 @@ class AuthoredOrganizationTests(unittest.TestCase):
         self.assertEqual(private_projects[0]["label"], "RelationalLab")
         self.assertFalse({"url", "repository"} & private_projects[0].keys())
 
-    def test_safe_migrations_declares_safe_motif_and_sql_server_fifth_row(self):
-        """The approved SQL Server adapter extends the existing package column by one row."""
+    def test_compact_layout_keeps_project_orbits_independent_of_package_rows(self):
+        """Package positions must adapt to the number of active majors and providers."""
+        # Arrange
+        profile = read_toml(ROOT / "config/profile.toml")
+        anchors = {f"project:doka-labs/{name}": point for name, point in PROJECT_CENTERS.items()}
+
+        # Act
+        layout = profile["layout"]
+
+        # Assert
+        self.assertEqual(profile["presentation"]["publication_layout"], "compact")
+        self.assertEqual(set(profile["presentation"]["curves"]), set(anchors))
+        self.assertEqual(layout["overrides"], {"domain:doka-labs": [900, 599], **anchors})
+        self.assertEqual(layout["radii"], {"domain:doka-labs": 95, **dict.fromkeys(anchors, 68)})
+
+    def test_release_policies_belong_only_to_the_six_public_package_projects(self):
+        """Workflows has no NuGet family and private projects cannot supply public policies."""
         # Arrange
         organization = read_toml(ROOT / "config/organization.toml")
-        profile = read_toml(ROOT / "config/profile.toml")
-        project = next(project for project in organization["projects"] if project["id"] == "safe-migrations")
-        publication = next(item for item in organization["publications"] if item["id"] == "safe-migrations")
+        projects = {project["id"]: project for project in organization["projects"]}
 
         # Act
-        package = next(package for package in publication["packages"] if package["id"] == SQL_SERVER_PACKAGE)
-        anchors = {package["id"]: profile["layout"]["overrides"][f"package:{package['id']}"]
-                   for package in publication["packages"]}
+        publications = organization["publications"]
 
         # Assert
-        self.assertEqual(project["icon"], "builtin:database-safe")
-        self.assertIn("SQL Server", project["summary"])
-        self.assertIn("SQL Server", profile["presentation"]["supporting_stack"])
-        self.assertEqual(package["summary"], "SQL Server adapter")
-        self.assertEqual(package["url"], f"https://www.nuget.org/packages/{SQL_SERVER_PACKAGE}/")
-        self.assertEqual(publication["label_overrides"][SQL_SERVER_PACKAGE], "SQL Server")
-        self.assertEqual(anchors[SQL_SERVER_PACKAGE], [666.0, 1372.0])
-        self.assertEqual(sorted(anchor[1] for anchor in anchors.values()), [1012.0, 1102.0, 1192.0, 1282.0, 1372.0])
-        self.assertEqual(profile["render"]["height"], 1552)
+        self.assertEqual([item["id"] for item in publications], FAMILIES)
+        self.assertEqual(set(projects), set(PROJECT_CENTERS))
+        self.assertEqual(projects["workflows"]["display_stack"], ["GitHub Actions", "YAML"])
+        self.assertEqual(organization["repository_caption"]["source"], "selected-projects")
+        for family in publications:
+            project = projects[family["id"]]
+            self.assertEqual(project["visibility"], "public")
+            self.assertEqual(project["repository"], f"doka-labs/{family['label']}")
+            self.assertEqual(family["owner"], organization["owner"])
+            self.assertTrue(family["family_info"]["release_policy"])
 
-    def test_approved_project_anchors_radii_and_weights_remain_explicit(self):
-        """Extraction must preserve the four approved project positions and ring sizes."""
+    def test_sql_server_badge_maps_to_the_published_adapter(self):
+        """Compact badges retain their destinations independently of their row positions."""
         # Arrange
-        profile = read_toml(ROOT / "config/profile.toml")
+        organization = read_toml(ROOT / "config/organization.toml")
+        family = next(item for item in organization["publications"] if item["id"] == "safe-migrations")
+        info = family["family_info"]
 
         # Act
-        layout = {identifier: (profile["layout"]["overrides"][identifier],
-                               profile["layout"]["radii"][identifier],
-                               profile["layout"]["weights"][identifier])
-                  for identifier in APPROVED_PROJECT_LAYOUT}
+        badge = next(item for item in info["badges"] if item["label"] == "SQL Server")
 
         # Assert
-        self.assertEqual(layout, APPROVED_PROJECT_LAYOUT)
+        self.assertEqual(badge["package"], SQL_SERVER_PACKAGE)
+        self.assertEqual(badge["icon"], "provider-sqlserver")
+        self.assertIn(badge["icon"], organization["icons"])
+        package = next(item for item in family["packages"] if item["id"] == SQL_SERVER_PACKAGE)
+        self.assertEqual(package["url"], f"https://www.nuget.org/packages/{SQL_SERVER_PACKAGE}/")
+
+    def test_scim_plans_carry_no_assumed_release_or_destination(self):
+        """Only verified registry observations can promote an authored plan."""
+        # Arrange
+        organization = read_toml(ROOT / "config/organization.toml")
+        scim = next(item for item in organization["publications"] if item["id"] == "scim")
+
+        # Act
+        plans = scim["family_info"]["planned"]
+
+        # Assert
+        self.assertEqual(scim["packages"], [])
+        self.assertEqual(len(plans), 9)
+        self.assertEqual({plan["id"] for plan in plans}, set(scim["family_info"]["package_icons"]))
+        for plan in plans:
+            self.assertEqual(set(plan), {"id", "label", "summary"})
 
 
 if __name__ == "__main__":

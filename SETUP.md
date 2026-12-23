@@ -96,6 +96,11 @@ inputs and generator identity and reuses the recorded effective input without ap
 credential selection. Envelope schema 2 binds six fixed inputs. Only envelope schema 2 is supported.
 Older generator records require regeneration with a matching CLI/runtime pair.
 
+The first offline preview after an upgrade may lack line observations. The first successful
+live refresh captures them for future previews and locked replay. Use the released tools with
+a committed canonical manifest for strict live checks. Sourcefield verifies its bytes against
+the checkout's HEAD and its origin against the organization.
+
 Omit `--offline` for a strict online refresh. Its first run can collect without a previous capture or
 `config/offline-snapshot.json`. Malformed existing captures, unsupported snapshot schemas, and
 filesystem errors remain fatal; strict incomplete or failed collection leaves output unchanged.
