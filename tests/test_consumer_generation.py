@@ -95,7 +95,10 @@ class ReleasedGenerationTests(unittest.TestCase):
         inputs = {name: hashlib.sha256((self.root / "assets" / name).read_bytes()).hexdigest()
                   for name in REPLAY_INPUTS}
 
+        lock = read_json(ROOT / "sourcefield.lock.json")
         self.assertEqual(record["schema_version"], 2)
+        self.assertEqual(record["generator_version"], lock["release"].removeprefix("v"))
+        self.assertEqual(record["source_revision"], lock["source_commit"])
         self.assertEqual(record["inputs"], inputs)
         self.assertEqual(record["authored_config_sha256"],
                          hashlib.sha256((self.root / "config/profile.toml").read_bytes()).hexdigest())

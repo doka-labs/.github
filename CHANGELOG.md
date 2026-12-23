@@ -2,12 +2,12 @@
 
 ## Unreleased
 
-- Adopt the authenticated Sourcefield v0.1.3 CLI/browser pair and matching workflow pins.
-- Align active release documentation and verify the upgrade in an isolated candidate.
-- Preserve published output until the next strict live refresh with the new release.
+- Upgrade the CLI, browser runtime and workflow pins to Sourcefield v0.2.0.
+- Check that the published commit still heads the default branch before deploying Pages.
 
 ## Previous profile updates
 
+- Adopt the authenticated Sourcefield v0.1.3 CLI/browser pair and matching workflow pins.
 - Adopt Sourcefield v0.1.2 and canonical selected-project repository captions.
 - Upgrade the paired Sourcefield CLI/browser lock and workflow pins to v0.1.1.
 - Preserve dated observation captures separately from effective offline Preview inputs.

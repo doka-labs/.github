@@ -3,7 +3,7 @@
 This repository is the configuration and public output consumer for the doka-labs organization
 profile. Sourcefield owns generation and the browser runtime in
 [kdominic89/sourcefield](https://github.com/kdominic89/sourcefield). The consumer selects immutable
-release `v0.1.3`, source commit `ef93cf245ab5dd510132e61ec3cfce64ffafa17a`.
+release `v0.2.0`, source commit `d37833bdb0d7b23127aed065c83fbe8e8c345ee5`.
 
 ## Ownership
 
@@ -38,7 +38,9 @@ pin, bootstrap the matched release pair, run consumer checks, and generate/valid
 candidate with read-only permissions. The manual and daily refresh use strict live collection.
 Publication is serialized: upload the candidate's complete Pages artifact first, then apply owned
 files and the selected README sections against the expected source HEAD. Repository publication must
-succeed before the dependent Pages deployment. An obsolete source revision or failed push stops deployment.
+succeed before the dependent Pages deployment. A failed push stops deployment.
+Before deploying, the caller checks the current default branch against the published commit,
+including on retries. A stale artifact requires a fresh update.
 
 The browser runtime, including `docs/pkg/` and `docs/runtime-manifest.json`, is supplied by the
 release and included in the complete Pages artifact. Generation verifies the raw installed runtime

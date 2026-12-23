@@ -67,19 +67,18 @@ Update the exact reusable-workflow allowlist entry in this repository when the r
 changes; leave its existing allowed Actions intact. Ordinary content refreshes do not upgrade the generator.
 
 Upgrade every importer before publishing a newly supported field in the canonical manifest.
-The personal profile imports this repository's `main`. The existing `repository_caption`
-setting requires Sourcefield `v0.1.2` or newer, which both consumers already select. Upgrading
-this consumer to `v0.1.3` does not change the canonical manifest and can precede the personal
-consumer upgrade. Subsequent caption edits need only a normal profile refresh in each consumer,
-with no release or pin change.
+The personal profile imports `config/organization.toml` from this repository's `main`.
+Upgrade its lock and workflows to at least `v0.2.0` before merging the orbital manifest.
+The previous generator cannot read this manifest. Keep the existing personal layout until
+its own design change is ready. Test both profiles with the same canonical organization.
 
 A pin upgrade leaves the currently published generated output intact. The next Update SOURCEFIELD
 run regenerates output and replay records using the new CLI/runtime pair. Validate a separate
 candidate first; do not publish an offline Preview merely to replace the generator identity.
 
-A rollback to `v0.1.1` must restore the compatible manifest, captures, generated state, ownership,
-and release pins together. That version rejects caption fields in configuration and states;
-do not replay caption-bearing input or archives with the older executable.
+To roll back to `v0.1.3`, restore a compatible manifest and layout, both workflow pins,
+the lock, captures, generated output, retained history and ownership inventory together.
+Do not feed layered icons or release-line observations to an older generator.
 
 Shared tooling must come from the selected commit. Runtime files such as `docs/pkg/` and
 `docs/runtime-manifest.json`, installations, caches, and `dist/` remain ignored. The Pages artifact
@@ -97,8 +96,9 @@ before repository mutation, and checks the expected source HEAD before applying 
 Pages deploys after successful repository publication. An upload failure or source conflict leaves the
 candidate unpublished; inspect and retry from a valid source revision.
 
-If the repository publication succeeded and deployment failed, retry deployment of the same artifact
-using its saved artifact identity. Do not recollect new observations merely to retry deployment.
+If the repository publication succeeded and deployment failed, retry the saved artifact only
+when the published commit is still the default branch head. Otherwise run a fresh update.
+The deploy job checks that commit before handing the artifact to Pages.
 Verify the served page after the deployment completes; local checks do not establish public success.
 
 ## History and recovery
@@ -112,7 +112,7 @@ Restore retained source and effective render snapshots together with their match
 
 For interrupted generation, preserve the transaction journal and recovery material and confirm no
 writer remains. Follow the pinned upstream
-[recovery procedure](https://github.com/kdominic89/sourcefield/blob/ef93cf245ab5dd510132e61ec3cfce64ffafa17a/docs/operations.md#publication-and-interruption),
+[recovery procedure](https://github.com/kdominic89/sourcefield/blob/d37833bdb0d7b23127aed065c83fbe8e8c345ee5/docs/operations.md#publication-and-interruption),
 including exact lock-token verification when a lock exists. Restore the complete matching runtime,
 data, and index set. Do not remove a stale lock or mix old executable/new state without diagnosis.
 Actions artifacts are temporary operational copies; retain separate recovery material when required.

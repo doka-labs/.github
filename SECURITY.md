@@ -128,4 +128,4 @@ stale inputs. Runtime output and caches remain ignored by Git while the
 validated complete runtime is included in Pages.
 
 [openssf]: https://github.com/ossf/best-practices-badge/blob/main/docs/criteria.md
-[sourcefield]: https://github.com/kdominic89/sourcefield/blob/ef93cf245ab5dd510132e61ec3cfce64ffafa17a/SECURITY.md
+[sourcefield]: https://github.com/kdominic89/sourcefield/blob/d37833bdb0d7b23127aed065c83fbe8e8c345ee5/SECURITY.md
