@@ -127,7 +127,7 @@
     }
   ],
   "mode": "live",
-  "fetched_at": "2026-12-24T10:26:59.923155342Z",
+  "fetched_at": "2026-12-25T10:39:20.116246482Z",
   "user": {
     "login": "",
     "display_name": null,
@@ -157,7 +157,7 @@
       "forks": 0,
       "archived": false,
       "fork": false,
-      "pushed_at": "2026-12-23T21:30:05Z"
+      "pushed_at": "2026-12-24T10:27:23Z"
     },
     {
       "owner": "doka-labs",
@@ -312,7 +312,7 @@
       "forks": 0,
       "archived": false,
       "fork": false,
-      "pushed_at": "2026-12-23T04:51:58Z"
+      "pushed_at": "2026-12-25T10:13:38Z"
     },
     {
       "owner": "doka-labs",
@@ -350,7 +350,7 @@
       "forks": 0,
       "archived": false,
       "fork": false,
-      "pushed_at": "2026-12-22T18:05:48Z"
+      "pushed_at": "2026-12-24T20:30:27Z"
     }
   ],
   "contributions": null,
@@ -360,7 +360,7 @@
       "owner": "doka-labs",
       "id": "Doka.Caching.MySql",
       "version": "11.0.3",
-      "total_downloads": 5981,
+      "total_downloads": 6384,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.Caching.MySql/"
     },
@@ -368,7 +368,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.Graph",
       "version": "10.1.0",
-      "total_downloads": 1374,
+      "total_downloads": 1566,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.Graph/"
     },
@@ -376,7 +376,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.Graph.MySql",
       "version": "10.1.0",
-      "total_downloads": 1169,
+      "total_downloads": 1402,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.Graph.MySql/"
     },
@@ -384,7 +384,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.Graph.Postgres",
       "version": "10.1.0",
-      "total_downloads": 1180,
+      "total_downloads": 1355,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.Graph.Postgres/"
     },
@@ -392,7 +392,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.Graph.SqlServer",
       "version": "10.1.0",
-      "total_downloads": 1165,
+      "total_downloads": 1348,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.Graph.SqlServer/"
     },
@@ -400,7 +400,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.Graph.Sqlite",
       "version": "10.1.0",
-      "total_downloads": 1169,
+      "total_downloads": 1344,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.Graph.Sqlite/"
     },
@@ -408,7 +408,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.MySql",
       "version": "11.0.3",
-      "total_downloads": 18126,
+      "total_downloads": 19163,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.MySql/"
     },
@@ -416,7 +416,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.MySql.NetTopologySuite",
       "version": "11.0.3",
-      "total_downloads": 6429,
+      "total_downloads": 7012,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.MySql.NetTopologySuite/"
     },
@@ -424,7 +424,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.NestedSet",
       "version": "11.0.0",
-      "total_downloads": 3621,
+      "total_downloads": 3686,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.NestedSet/"
     },
@@ -432,7 +432,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.NestedSet.MySql",
       "version": "11.0.0",
-      "total_downloads": 2451,
+      "total_downloads": 2519,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.NestedSet.MySql/"
     },
@@ -440,7 +440,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.NestedSet.Postgres",
       "version": "11.0.0",
-      "total_downloads": 1232,
+      "total_downloads": 1270,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.NestedSet.Postgres/"
     },
@@ -448,7 +448,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.NestedSet.SqlServer",
       "version": "11.0.0",
-      "total_downloads": 1202,
+      "total_downloads": 1239,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.NestedSet.SqlServer/"
     },
@@ -456,7 +456,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.NestedSet.Sqlite",
       "version": "11.0.0",
-      "total_downloads": 1205,
+      "total_downloads": 1244,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.NestedSet.Sqlite/"
     },
@@ -464,7 +464,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.SafeMigrations",
       "version": "11.1.1",
-      "total_downloads": 10347,
+      "total_downloads": 10697,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.SafeMigrations/"
     },
@@ -472,7 +472,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.SafeMigrations.MySql",
       "version": "11.1.1",
-      "total_downloads": 9244,
+      "total_downloads": 9567,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.SafeMigrations.MySql/"
     },
@@ -480,7 +480,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.SafeMigrations.PostgreSql",
       "version": "11.1.1",
-      "total_downloads": 7772,
+      "total_downloads": 8087,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.SafeMigrations.PostgreSql/"
     },
@@ -488,7 +488,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.SafeMigrations.SqlServer",
       "version": "11.1.1",
-      "total_downloads": 4787,
+      "total_downloads": 5061,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.SafeMigrations.SqlServer/"
     },
@@ -496,7 +496,7 @@
       "owner": "doka-labs",
       "id": "Doka.EntityFrameworkCore.SafeMigrations.Sqlite",
       "version": "11.1.1",
-      "total_downloads": 5249,
+      "total_downloads": 5517,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.EntityFrameworkCore.SafeMigrations.Sqlite/"
     },
@@ -504,7 +504,7 @@
       "owner": "doka-labs",
       "id": "Doka.Graph",
       "version": "10.1.0",
-      "total_downloads": 1429,
+      "total_downloads": 1621,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.Graph/"
     },
@@ -512,7 +512,7 @@
       "owner": "doka-labs",
       "id": "Doka.NestedSet",
       "version": "11.0.0",
-      "total_downloads": 3291,
+      "total_downloads": 3359,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.NestedSet/"
     },
@@ -520,7 +520,7 @@
       "owner": "doka-labs",
       "id": "Doka.Tabular",
       "version": "1.2.0",
-      "total_downloads": 1408,
+      "total_downloads": 1604,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.Tabular/"
     },
@@ -528,7 +528,7 @@
       "owner": "doka-labs",
       "id": "Doka.Tabular.EntityFrameworkCore",
       "version": "1.2.0",
-      "total_downloads": 995,
+      "total_downloads": 1034,
       "updated_at": null,
       "url": "https://www.nuget.org/packages/Doka.Tabular.EntityFrameworkCore/"
     }
