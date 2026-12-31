@@ -127,7 +127,7 @@
     }
   ],
   "mode": "live",
-  "fetched_at": "2026-12-31T11:00:09.583932668Z",
+  "fetched_at": "2026-12-31T21:33:55.99255851Z",
   "user": {
     "login": "",
     "display_name": null,
@@ -157,7 +157,7 @@
       "forks": 0,
       "archived": false,
       "fork": false,
-      "pushed_at": "2026-12-30T10:48:40Z"
+      "pushed_at": "2026-12-31T21:28:16Z"
     },
     {
       "owner": "doka-labs",
@@ -709,7 +709,18 @@
         "major": 10,
         "frameworks": [
           10
-        ]
+        ],
+        "versions": {
+          "doka.aspnetcore.scim": "10.0.0-rc.2",
+          "doka.entityframeworkcore.scim": "10.0.0-rc.2",
+          "doka.entityframeworkcore.scim.mysql": "10.0.0-rc.2",
+          "doka.entityframeworkcore.scim.postgresql": "10.0.0-rc.2",
+          "doka.entityframeworkcore.scim.sqlite": "10.0.0-rc.2",
+          "doka.entityframeworkcore.scim.sqlserver": "10.0.0-rc.2",
+          "doka.scim": "10.0.0-rc.2",
+          "doka.scim.protocol": "10.0.0-rc.2",
+          "doka.scim.testing": "10.0.0-rc.2"
+        }
       }
     ],
     "doka-labs/Doka.Tabular": [
