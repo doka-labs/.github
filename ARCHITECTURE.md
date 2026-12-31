@@ -3,7 +3,7 @@
 This repository is the configuration and public output consumer for the doka-labs organization
 profile. Sourcefield owns generation and the browser runtime in
 [kdominic89/sourcefield](https://github.com/kdominic89/sourcefield). The consumer selects immutable
-release `v0.2.0`, source commit `d37833bdb0d7b23127aed065c83fbe8e8c345ee5`.
+release `v0.3.0`, source commit `c51beca58960549e3f05001dcc6afe998d1780bf`.
 
 ## Ownership
 
@@ -23,6 +23,10 @@ are edited once in that manifest; the profile keeps its own layout. The maintain
 summaries remain public editorial content, without private repository URLs or implementation details.
 
 The manifest shares the hub, eight project orbits, provider badges and package artwork.
+Each project states what it is built with, what it integrates and what it supports, with a short
+purpose for every technology. The page shows them in its Capabilities view and in the details. The
+README images do not draw them.
+
 The organization profile selects compact cards in two rows of three. Sourcefield places
 the cards below the project field and expands each row to fit its tallest family.
 
@@ -49,11 +53,12 @@ succeed before the dependent Pages deployment. A failed push stops deployment.
 Before deploying, the caller checks the current default branch against the published commit,
 including on retries. A stale artifact requires a fresh update.
 
-The browser runtime, including `docs/pkg/` and `docs/runtime-manifest.json`, is supplied by the
-release and included in the complete Pages artifact. Generation verifies the raw installed runtime
-before projecting organization identity into site metadata and updating the projected manifest.
-Generated `docs/` is output, not a substitute for the installed raw runtime. Runtime files, local caches, and `dist/` remain
-ignored by Git. This repository contains no copied Rust workspace or runtime build pipeline.
+The browser runtime and its `docs/runtime-manifest.json` are supplied by the release and included in
+the complete Pages artifact. Generation verifies the raw installed runtime before projecting
+organization identity into site metadata and updating the projected manifest. Generated `docs/` is
+output, not a substitute for the installed raw runtime. Git tracks the published page files but
+ignores the runtime manifest, local caches, and `dist/`. This repository contains no copied Rust
+workspace or runtime build pipeline.
 
 ## State and recovery
 
@@ -68,12 +73,16 @@ Offline updates require the retained observation capture; they do not substitute
 first-authoring seed. A first online refresh may collect without a prior capture or seed. Malformed
 existing captures, missing required imports, and strict collection failures prevent publication.
 Preview and fallback data must not be relabeled as live. Offline, replay, and no-history generation
-retain the existing archive/index bytes; successful live refresh applies rolling retention.
+retain the existing archive/index bytes; a successful live refresh applies the configured retention.
 
 Migration converts retained legacy state and archives to schema 3 while preserving their facts
-and timestamps. A complete original recovery copy is kept outside the repository. The configured
-`history_limit = 24` is rolling retention, not a promise of all-time history. Recover a complete
-matching data/runtime set; see [Maintenance](MAINTAINING.md).
+and timestamps. A complete original recovery copy is kept outside the repository. Recover a
+complete matching data/runtime set; see [Maintenance](MAINTAINING.md).
+
+`import-history` added the published days since September 6, 2026 from this repository's Git
+history. `docs/history/timeline.json` keeps package counters and dated changes for every day without
+a limit. Full snapshots stay daily for `history_daily_days = 90` and weekly before that, up to
+`history_limit = 1024`. Days on which a project or package appeared or disappeared are never dropped.
 
 README SVGs are image surfaces. Accessible project/package links and the Pages link remain outside
 them. Pages provides the interactive field, semantic navigation, pause, and reduced-motion behavior

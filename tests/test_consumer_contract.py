@@ -1,5 +1,6 @@
 """Protect approved organization content without requiring an installed generator."""
 
+import json
 import tomllib
 import unittest
 from pathlib import Path
@@ -141,6 +142,45 @@ class AuthoredOrganizationTests(unittest.TestCase):
         self.assertEqual({plan["id"] for plan in plans}, set(scim["family_info"]["package_icons"]))
         for plan in plans:
             self.assertEqual(set(plan), {"id", "label", "summary"})
+
+    def test_every_project_connection_names_a_declared_technology_and_package(self):
+        """Each project explains its technologies, and package connections stay in its own family."""
+        # Arrange
+        organization = read_toml(ROOT / "config/organization.toml")
+        technologies = {item["id"] for item in organization["technologies"]}
+        packages = {
+            family["id"]: {item["id"] for item in (*family["packages"], *family["family_info"].get("planned", []))}
+            for family in organization["publications"]
+        }
+
+        # Act
+        connections = [(project["id"], item) for project in organization["projects"]
+                       for item in project.get("connections", [])]
+
+        # Assert
+        self.assertEqual({identifier for identifier, _ in connections}, set(PROJECT_CENTERS))
+        self.assertEqual({item["technology"] for _, item in connections}, technologies)
+        for identifier, item in connections:
+            self.assertIn(item["role"], {"implemented-with", "integrates", "targets"}, identifier)
+            self.assertTrue(item["purpose"].strip(), identifier)
+            if "package" in item:
+                self.assertIn(item["package"], packages[identifier])
+
+    def test_imported_history_keeps_every_published_day_since_september(self):
+        """The actual consumer retains the published days since its first state."""
+        # Arrange
+        directory = ROOT / "docs/history"
+
+        # Act
+        index = json.loads((directory / "index.json").read_text(encoding="utf-8"))
+        timeline = json.loads((directory / index["timeline"]).read_text(encoding="utf-8"))
+        archives = {path.name for path in directory.glob("*.json")} - {"index.json", index["timeline"]}
+
+        # Assert
+        self.assertEqual(index["schema_version"], 3)
+        self.assertEqual(timeline["dates"][0], "2026-09-06")
+        self.assertGreaterEqual(len(timeline["dates"]), 116)
+        self.assertEqual({item["file"] for item in index["states"]}, archives)
 
 
 if __name__ == "__main__":

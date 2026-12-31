@@ -62,7 +62,7 @@ Thumbs.db
 Desktop.ini
 .directory
 
-# Runtime identity is recreated with the matching ignored WASM bundle.
+# Runtime identity is recreated with the matching browser bundle.
 /docs/runtime-manifest.json
 /.sourcefield-tools/
 /.sourcefield/

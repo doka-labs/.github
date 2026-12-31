@@ -8,7 +8,8 @@ as the content source.
 ## Content refresh
 
 Review project summaries, visibility, package identities, and maintainer attribution before generating.
-Approved private summaries must not expose repository URLs or implementation details. Package versions
+Approved private summaries and connection purposes must not expose repository URLs or implementation
+details. Package versions
 and counts are observed registry data. New publication families need deliberate manifest changes;
 discovery stays inside the configured owner and package-ID prefixes.
 
@@ -38,13 +39,13 @@ Older generator records require regeneration with a matching CLI/runtime pair. V
 distinguishes record schema, generator identity, authored-input drift, and capture corruption.
 Regenerate with the matching pair after an implementation upgrade before validating or replaying.
 
-Missing offline/replay observations or required import captures fail without seed substitution.
-A first online refresh may collect without a prior capture or seed; malformed existing captures,
+Missing offline/replay observations or required import captures fail without seed substitution. A
+first online refresh may collect without a prior capture or seed; malformed existing captures,
 unsupported snapshot schemas, and filesystem errors remain fatal. `config/offline-snapshot.json`
 remains an initial direct native offline-authoring seed. Offline, no-history, and replay runs retain
-existing archive/index bytes; allowed live generation applies rolling retention. Strict live failures
-block scheduled publication; investigate source status instead of deleting warnings or treating
-fallback observations as current.
+existing archive/index bytes; allowed live generation applies the configured retention. Strict live
+failures block scheduled publication; investigate source status instead of deleting warnings or
+treating fallback observations as current.
 
 ## Release lines
 
@@ -58,6 +59,17 @@ and counts in both READMEs and the SVG. Move confirmed entries into `packages` t
 their links independently of future discovery. Preserve the package IDs used by the badges.
 See [release line behavior](SOURCES.md) for the pinned generator contract.
 
+## Technologies and connections
+
+Declare every technology once in the `technologies` list. Each project explains its technologies in
+`connections` with a role and a short purpose. Name a `package` when only that package needs the
+technology. Its connection appears once the package is part of the inventory.
+
+The personal profile shares technologies through `[shared_technologies]`. Publish a new technology
+here first, because the personal profile rejects a binding without its canonical definition. Then
+bind it there if the profile already has a technology with the same meaning. Without the binding,
+that technology appears twice on the personal page.
+
 ## Repository caption
 
 The canonical manifest owns `repository_caption = { source = "selected-projects" }`.
@@ -69,36 +81,39 @@ Sourcefield release once all importers support the field.
 
 ## Generator upgrades
 
-The root `sourcefield.lock.json`, update workflow's reusable reference, and validation workflow's shared
-tooling checkout must select the same full source SHA. Native CLI and browser archives must come from
-that release. Obtain an authenticated new lock, then use `scripts/check_pin.py --prepare` from the
-reviewed Sourcefield checkout to prepare the paired
-lock/update-workflow change in a new external review directory. Inspect both files and the validation
-tooling checkout and identity-check argument, then verify consumer candidates before adoption.
-Update the exact reusable-workflow allowlist entry in this repository when the reviewed source SHA
-changes; leave its existing allowed Actions intact. Ordinary content refreshes do not upgrade the generator.
+The root `sourcefield.lock.json`, update workflow's reusable reference, and validation workflow's
+shared tooling checkout must select the same full source SHA. Native CLI and browser archives must
+come from that release. Obtain an authenticated new lock, then use `scripts/check_pin.py --prepare`
+from the reviewed Sourcefield checkout to prepare the paired lock/update-workflow change in a new
+external review directory. Inspect both files and the validation tooling checkout and identity-check
+argument, then verify consumer candidates before adoption. Update the exact reusable-workflow
+allowlist entry in this repository when the reviewed source SHA changes; leave its existing allowed
+Actions intact. Ordinary content refreshes do not upgrade the generator.
 
 Upgrade every importer before publishing a newly supported field in the canonical manifest.
 The personal profile imports `config/organization.toml` from this repository's `main`.
-Upgrade its lock and workflows to at least `v0.2.0` before merging the orbital manifest.
-The previous generator cannot read this manifest. Keep the existing personal layout until
+Its lock and workflows must select at least `v0.3.0`, because earlier generators reject project
+connections. Keep the existing personal layout until
 its own design change is ready. Test both profiles with the same canonical organization.
 
 A pin upgrade leaves the currently published generated output intact. The next Update SOURCEFIELD
 run regenerates output and replay records using the new CLI/runtime pair. Validate a separate
 candidate first; do not publish an offline Preview merely to replace the generator identity.
 
-To roll back to `v0.1.3`, restore a compatible manifest and layout, both workflow pins,
-the lock, captures, generated output, retained history and ownership inventory together.
-Do not feed layered icons or release-line observations to an older generator.
+To roll back to `v0.2.0`, remove the project connections and the daily history settings. Then
+restore a compatible manifest and layout, both workflow pins, the lock, captures, generated output,
+retained history and ownership inventory together. Sourcefield v0.2.0 rejects the connections, the
+daily history and its larger limit.
 
-Shared tooling must come from the selected commit. Runtime files such as `docs/pkg/` and
-`docs/runtime-manifest.json`, installations, caches, and `dist/` remain ignored. The Pages artifact
-includes the complete runtime even though Git does not. Generator, collection, rendering, and runtime
-implementation changes belong in the upstream repository. The generator verifies the complete raw
-installed runtime before projecting profile identity, palette, favicon, and page metadata into output.
-The projected manifest updates those output digests while retaining generator identity. Generated
-`docs/` is not a replacement for the raw runtime supplied through `--runtime`.
+Shared tooling must come from the selected commit. `docs/runtime-manifest.json`, installations,
+caches, and `dist/` remain ignored. The Pages artifact includes the complete runtime. Keep
+`/docs/pkg/` ignored as well. The ownership inventory of the previous version still lists its
+WebAssembly files, and publication would otherwise try to remove files Git never tracked. Generator,
+collection, rendering, and runtime implementation changes belong in the upstream repository. The
+generator verifies the complete raw installed runtime before projecting profile identity, palette,
+favicon, and page metadata into output. The projected manifest updates those output digests while
+retaining generator identity. Generated `docs/` is not a replacement for the raw runtime supplied
+through `--runtime`.
 
 ## Publication failures
 
@@ -117,14 +132,17 @@ Verify the served page after the deployment completes; local checks do not estab
 
 The migration preserves the facts and timestamps of the retained legacy archives in schema 3.
 Original working files, matching runtime, and Git history have a separate external recovery copy.
-`collection.history_limit = 24` governs ongoing rolling retention. It does not retain every historical
-snapshot forever. Keep captured inputs, generation records, and the generated ownership inventory
-tracked so a previous consumer revision and its immutable release can be replayed.
-Restore retained source and effective render snapshots together with their matching generation record.
+The history covers the published days since September 6, 2026. The indexed snapshots and
+`docs/history/timeline.json` are the retained history to protect. Live generation applies
+`history_daily_days = 90` and `history_limit = 1024`. Older full snapshots become weekly, but the
+daily record in the timeline is permanent. It contains the names of all projects. Keep captured
+inputs, generation records, and the generated ownership inventory tracked so a previous consumer
+revision and its immutable release can be replayed. Restore retained source and effective render
+snapshots together with their matching generation record.
 
 For interrupted generation, preserve the transaction journal and recovery material and confirm no
 writer remains. Follow the pinned upstream
-[recovery procedure](https://github.com/kdominic89/sourcefield/blob/d37833bdb0d7b23127aed065c83fbe8e8c345ee5/docs/operations.md#publication-and-interruption),
+[recovery procedure](https://github.com/kdominic89/sourcefield/blob/c51beca58960549e3f05001dcc6afe998d1780bf/docs/operations.md#publication-and-interruption),
 including exact lock-token verification when a lock exists. Restore the complete matching runtime,
 data, and index set. Do not remove a stale lock or mix old executable/new state without diagnosis.
 Actions artifacts are temporary operational copies; retain separate recovery material when required.

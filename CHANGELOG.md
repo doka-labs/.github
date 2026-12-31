@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Upgrade the CLI, browser runtime and workflow pins to Sourcefield v0.3.0. The page becomes an
+  interactive field with sections for projects, packages and activity.
+- State for each project what it is built with, integrates and supports.
+- Shorten the package labels on the page and in the details.
+- Import the published history since September 6, 2026 and keep a daily record without a limit.
+
+## Sourcefield v0.2.0 adoption
+
 - Upgrade the CLI, browser runtime and workflow pins to Sourcefield v0.2.0.
 - Add Tabular, Graph, workflows and Scim to the orbital layout and share project artwork.
 - Show maintained NuGet majors and framework targets in six compact cards. Keep planned

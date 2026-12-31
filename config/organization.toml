@@ -7,6 +7,34 @@ label = "doka-labs"
 summary = "Public and private projects."
 icon = "doka-hub"
 
+technologies = [
+  { id = "csharp", label = "C#", category = "language", affinities = ["doka-labs"], show_in_readme = true },
+  { id = "dotnet", label = ".NET", category = "runtime", affinities = ["doka-labs"], show_in_readme = true },
+  { id = "javascript", label = "JavaScript", category = "language", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "actions", label = "GitHub Actions", category = "platform", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "yaml", label = "YAML", category = "language", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "python", label = "Python", category = "language-target", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "html", label = "HTML", category = "structural-target", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "css", label = "CSS", category = "structural-target", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "shell", label = "Bash / Zsh", category = "structural-target", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "aspnet-core", label = "ASP.NET Core", category = "framework", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "ef-core", label = "EF Core", category = "framework", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "mysqlconnector", label = "MySqlConnector", category = "framework", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "nettopologysuite", label = "NetTopologySuite", category = "framework", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "doka-mysql", label = "Doka MySql", category = "framework", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "mysql", label = "MySQL", category = "database", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "mariadb", label = "MariaDB", category = "database", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "postgresql", label = "PostgreSQL", category = "database", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "sqlite", label = "SQLite", category = "database", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "sql-server", label = "SQL Server", category = "database", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "docker", label = "Docker", category = "platform", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "nuget", label = "NuGet", category = "platform", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "roslyn", label = "Roslyn", category = "code-intelligence", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "csv", label = "CSV", category = "format", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "excel", label = "Excel", category = "format", affinities = ["doka-labs"], show_in_readme = false },
+  { id = "scim", label = "SCIM 2.0", category = "format", affinities = ["doka-labs"], show_in_readme = false },
+]
+
 [repository_caption]
 source = "selected-projects"
 
@@ -14,44 +42,6 @@ source = "selected-projects"
 username = "kdominic89"
 role = "Administrator & Core Maintainer"
 url = "https://github.com/kdominic89"
-
-[[technologies]]
-id = "csharp"
-label = "C#"
-category = "language"
-affinities = ["doka-labs"]
-cross_domain = false
-show_in_readme = true
-
-[[technologies]]
-id = "dotnet"
-label = ".NET"
-category = "runtime"
-affinities = ["doka-labs"]
-cross_domain = false
-show_in_readme = true
-
-[[technologies]]
-id = "javascript"
-label = "JavaScript"
-category = "language"
-affinities = ["doka-labs"]
-cross_domain = false
-show_in_readme = false
-
-[[technologies]]
-id = "actions"
-label = "GitHub Actions"
-category = "platform"
-affinities = ["doka-labs"]
-show_in_readme = false
-
-[[technologies]]
-id = "yaml"
-label = "YAML"
-category = "language"
-affinities = ["doka-labs"]
-show_in_readme = false
 
 [[projects]]
 id = "mysql"
@@ -67,6 +57,19 @@ display_stack = ["C#", ".NET", "EF Core"]
 implemented_with = ["csharp", "dotnet"]
 show_in_readme = true
 icon = "mysql"
+connections = [
+  { technology = "csharp", role = "implemented-with", purpose = "Library" },
+  { technology = "dotnet", role = "implemented-with", purpose = "Library" },
+  { technology = "shell", role = "implemented-with", purpose = "Test environment" },
+  { technology = "ef-core", role = "integrates", purpose = "Database provider" },
+  { technology = "mysqlconnector", role = "integrates", purpose = "Database driver" },
+  { technology = "nettopologysuite", role = "integrates", purpose = "Spatial types", package = "Doka.EntityFrameworkCore.MySql.NetTopologySuite" },
+  { technology = "docker", role = "integrates", purpose = "Test databases" },
+  { technology = "actions", role = "integrates", purpose = "CI and releases" },
+  { technology = "mysql", role = "targets", purpose = "Supported server", package = "Doka.EntityFrameworkCore.MySql" },
+  { technology = "mysql", role = "targets", purpose = "Distributed cache", package = "Doka.Caching.MySql" },
+  { technology = "mariadb", role = "targets", purpose = "Supported server", package = "Doka.EntityFrameworkCore.MySql" },
+]
 
 [[projects]]
 id = "safe-migrations"
@@ -82,6 +85,20 @@ display_stack = ["C#", ".NET", "EF Core"]
 implemented_with = ["csharp", "dotnet"]
 show_in_readme = true
 icon = "safe-migrations"
+connections = [
+  { technology = "csharp", role = "implemented-with", purpose = "Library" },
+  { technology = "dotnet", role = "implemented-with", purpose = "Library" },
+  { technology = "shell", role = "implemented-with", purpose = "Test environment" },
+  { technology = "ef-core", role = "integrates", purpose = "Migrations" },
+  { technology = "doka-mysql", role = "integrates", purpose = "MySQL adapter", package = "Doka.EntityFrameworkCore.SafeMigrations.MySql" },
+  { technology = "docker", role = "integrates", purpose = "Test databases" },
+  { technology = "actions", role = "integrates", purpose = "CI and releases" },
+  { technology = "mysql", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.SafeMigrations.MySql" },
+  { technology = "mariadb", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.SafeMigrations.MySql" },
+  { technology = "postgresql", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.SafeMigrations.PostgreSql" },
+  { technology = "sqlite", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.SafeMigrations.Sqlite" },
+  { technology = "sql-server", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.SafeMigrations.SqlServer" },
+]
 
 [[projects]]
 id = "nested-set"
@@ -97,6 +114,20 @@ display_stack = ["C#", ".NET", "EF Core"]
 implemented_with = ["csharp", "dotnet"]
 show_in_readme = true
 icon = "nested-set"
+connections = [
+  { technology = "csharp", role = "implemented-with", purpose = "Library" },
+  { technology = "dotnet", role = "implemented-with", purpose = "Library" },
+  { technology = "shell", role = "implemented-with", purpose = "Test environment" },
+  { technology = "ef-core", role = "integrates", purpose = "Queries and updates", package = "Doka.EntityFrameworkCore.NestedSet" },
+  { technology = "doka-mysql", role = "integrates", purpose = "MySQL adapter", package = "Doka.EntityFrameworkCore.NestedSet.MySql" },
+  { technology = "docker", role = "integrates", purpose = "Test databases" },
+  { technology = "actions", role = "integrates", purpose = "CI and releases" },
+  { technology = "mysql", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.NestedSet.MySql" },
+  { technology = "mariadb", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.NestedSet.MySql" },
+  { technology = "postgresql", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.NestedSet.Postgres" },
+  { technology = "sqlite", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.NestedSet.Sqlite" },
+  { technology = "sql-server", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.NestedSet.SqlServer" },
+]
 
 [[projects]]
 id = "tabular"
@@ -111,6 +142,21 @@ icon = "tabular"
 display_stack = ["C#", ".NET"]
 summary = "CSV and Excel import and export"
 surface_label = "Tabular"
+connections = [
+  { technology = "csharp", role = "implemented-with", purpose = "Library" },
+  { technology = "dotnet", role = "implemented-with", purpose = "Library" },
+  { technology = "shell", role = "implemented-with", purpose = "Test environment" },
+  { technology = "ef-core", role = "integrates", purpose = "Import targets", package = "Doka.Tabular.EntityFrameworkCore" },
+  { technology = "doka-mysql", role = "integrates", purpose = "MySQL import target", package = "Doka.Tabular.EntityFrameworkCore" },
+  { technology = "docker", role = "integrates", purpose = "Test databases" },
+  { technology = "actions", role = "integrates", purpose = "CI and releases" },
+  { technology = "csv", role = "targets", purpose = "Import and export" },
+  { technology = "excel", role = "targets", purpose = "Import and export" },
+  { technology = "mysql", role = "targets", purpose = "Import target", package = "Doka.Tabular.EntityFrameworkCore" },
+  { technology = "mariadb", role = "targets", purpose = "Import target", package = "Doka.Tabular.EntityFrameworkCore" },
+  { technology = "postgresql", role = "targets", purpose = "Import target", package = "Doka.Tabular.EntityFrameworkCore" },
+  { technology = "sqlite", role = "targets", purpose = "Import target", package = "Doka.Tabular.EntityFrameworkCore" },
+]
 
 [[projects]]
 id = "graph"
@@ -126,6 +172,20 @@ icon = "graph"
 display_stack = ["C#", ".NET", "EF Core"]
 summary = "Graph queries and paths"
 surface_label = "Graph"
+connections = [
+  { technology = "csharp", role = "implemented-with", purpose = "Library" },
+  { technology = "dotnet", role = "implemented-with", purpose = "Library" },
+  { technology = "shell", role = "implemented-with", purpose = "Test environment" },
+  { technology = "ef-core", role = "integrates", purpose = "Graph queries", package = "Doka.EntityFrameworkCore.Graph" },
+  { technology = "doka-mysql", role = "integrates", purpose = "MySQL adapter", package = "Doka.EntityFrameworkCore.Graph.MySql" },
+  { technology = "docker", role = "integrates", purpose = "Test databases" },
+  { technology = "actions", role = "integrates", purpose = "CI and releases" },
+  { technology = "mysql", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.Graph.MySql" },
+  { technology = "mariadb", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.Graph.MySql" },
+  { technology = "postgresql", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.Graph.Postgres" },
+  { technology = "sqlite", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.Graph.Sqlite" },
+  { technology = "sql-server", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.Graph.SqlServer" },
+]
 
 [[projects]]
 id = "workflows"
@@ -140,6 +200,19 @@ icon = "workflows"
 display_stack = ["GitHub Actions", "YAML"]
 summary = "Shared CI/CD workflows"
 surface_label = "workflows"
+connections = [
+  { technology = "actions", role = "implemented-with", purpose = "Reusable workflows" },
+  { technology = "yaml", role = "implemented-with", purpose = "Workflow definitions" },
+  { technology = "python", role = "implemented-with", purpose = "Release and quality tools" },
+  { technology = "javascript", role = "implemented-with", purpose = "Quality dashboard" },
+  { technology = "html", role = "implemented-with", purpose = "Quality dashboard" },
+  { technology = "css", role = "implemented-with", purpose = "Dashboard and API reference" },
+  { technology = "csharp", role = "implemented-with", purpose = "NuGet symbol checks" },
+  { technology = "shell", role = "implemented-with", purpose = "Tooling" },
+  { technology = "docker", role = "integrates", purpose = "Documentation builds" },
+  { technology = "dotnet", role = "integrates", purpose = "Library builds" },
+  { technology = "nuget", role = "integrates", purpose = "Package publishing" },
+]
 
 [[projects]]
 id = "scim"
@@ -154,6 +227,24 @@ icon = "scim"
 display_stack = ["C#", "ASP.NET Core", "EF Core"]
 summary = "SCIM 2.0 provisioning"
 surface_label = "Scim"
+connections = [
+  { technology = "csharp", role = "implemented-with", purpose = "Library" },
+  { technology = "dotnet", role = "implemented-with", purpose = "Library" },
+  { technology = "aspnet-core", role = "implemented-with", purpose = "HTTP endpoints" },
+  { technology = "python", role = "implemented-with", purpose = "External conformance tests" },
+  { technology = "shell", role = "implemented-with", purpose = "Test environment" },
+  { technology = "ef-core", role = "integrates", purpose = "Resource storage", package = "Doka.EntityFrameworkCore.Scim" },
+  { technology = "doka-mysql", role = "integrates", purpose = "MySQL adapter", package = "Doka.EntityFrameworkCore.Scim.MySql" },
+  { technology = "roslyn", role = "integrates", purpose = "Source layout check" },
+  { technology = "docker", role = "integrates", purpose = "Reference host and external tests" },
+  { technology = "actions", role = "integrates", purpose = "CI and releases" },
+  { technology = "scim", role = "targets", purpose = "Provisioning protocol" },
+  { technology = "mysql", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.Scim.MySql" },
+  { technology = "mariadb", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.Scim.MySql" },
+  { technology = "postgresql", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.Scim.PostgreSql" },
+  { technology = "sqlite", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.Scim.Sqlite" },
+  { technology = "sql-server", role = "targets", purpose = "Database adapter", package = "Doka.EntityFrameworkCore.Scim.SqlServer" },
+]
 
 [[projects]]
 id = "relational-lab"
@@ -167,6 +258,23 @@ display_stack = ["C#", ".NET", "JavaScript"]
 implemented_with = ["csharp", "dotnet", "javascript"]
 show_in_readme = true
 icon = "relational-lab"
+connections = [
+  { technology = "csharp", role = "implemented-with", purpose = "Application and tests" },
+  { technology = "dotnet", role = "implemented-with", purpose = "Application and tests" },
+  { technology = "aspnet-core", role = "implemented-with", purpose = "Web interface" },
+  { technology = "javascript", role = "implemented-with", purpose = "Web interface" },
+  { technology = "html", role = "implemented-with", purpose = "Web interface" },
+  { technology = "css", role = "implemented-with", purpose = "Web interface" },
+  { technology = "shell", role = "implemented-with", purpose = "Test environment" },
+  { technology = "ef-core", role = "integrates", purpose = "Tested through the provider" },
+  { technology = "doka-mysql", role = "integrates", purpose = "Provider under test" },
+  { technology = "mysqlconnector", role = "integrates", purpose = "Database driver" },
+  { technology = "nettopologysuite", role = "integrates", purpose = "Spatial tests" },
+  { technology = "docker", role = "integrates", purpose = "Database topology" },
+  { technology = "mysql", role = "targets", purpose = "Tests Doka MySql on 8.4 and 9.7" },
+  { technology = "mariadb", role = "targets", purpose = "Tests Doka MySql" },
+  { technology = "postgresql", role = "targets", purpose = "SafeMigrations qualification" },
+]
 
 # The collector reads active majors and framework targets from each public project.
 # NuGet supplies stable versions per major, so multi-targeting never inflates package counts.
@@ -201,8 +309,8 @@ url = "https://www.nuget.org/packages/Doka.Caching.MySql/"
 
 [publications.label_overrides]
 "Doka.EntityFrameworkCore.MySql" = "MySql"
-"Doka.EntityFrameworkCore.MySql.NetTopologySuite" = "MySql.NetTopologySuite"
-"Doka.Caching.MySql" = "Doka.Caching.MySql"
+"Doka.EntityFrameworkCore.MySql.NetTopologySuite" = "NetTopologySuite"
+"Doka.Caching.MySql" = "Caching.MySql"
 
 [publications.family_info]
 release_policy = true
@@ -342,8 +450,8 @@ summary = "SQL Server adapter"
 url = "https://www.nuget.org/packages/Doka.EntityFrameworkCore.NestedSet.SqlServer/"
 
 [publications.label_overrides]
-"Doka.NestedSet" = "Doka.NestedSet"
-"Doka.EntityFrameworkCore.NestedSet" = "EntityFrameworkCore"
+"Doka.NestedSet" = "NestedSet"
+"Doka.EntityFrameworkCore.NestedSet" = "EFCore"
 "Doka.EntityFrameworkCore.NestedSet.MySql" = "MySql"
 "Doka.EntityFrameworkCore.NestedSet.Postgres" = "Postgres"
 "Doka.EntityFrameworkCore.NestedSet.Sqlite" = "Sqlite"
@@ -404,8 +512,8 @@ summary = "EF Core import targets and journals"
 url = "https://www.nuget.org/packages/Doka.Tabular.EntityFrameworkCore/"
 
 [publications.label_overrides]
-"Doka.Tabular" = "Doka.Tabular"
-"Doka.Tabular.EntityFrameworkCore" = "EntityFrameworkCore"
+"Doka.Tabular" = "Tabular"
+"Doka.Tabular.EntityFrameworkCore" = "EFCore"
 
 [publications.family_info]
 release_policy = true
@@ -465,8 +573,8 @@ summary = "SQL Server adapter"
 url = "https://www.nuget.org/packages/Doka.EntityFrameworkCore.Graph.SqlServer/"
 
 [publications.label_overrides]
-"Doka.Graph" = "Doka.Graph"
-"Doka.EntityFrameworkCore.Graph" = "EntityFrameworkCore"
+"Doka.Graph" = "Graph"
+"Doka.EntityFrameworkCore.Graph" = "EFCore"
 "Doka.EntityFrameworkCore.Graph.MySql" = "MySql"
 "Doka.EntityFrameworkCore.Graph.Postgres" = "Postgres"
 "Doka.EntityFrameworkCore.Graph.Sqlite" = "Sqlite"
@@ -558,47 +666,47 @@ light = "#B62C6A"
 
 [[publications.family_info.planned]]
 id = "Doka.Scim"
-label = "Doka.Scim"
+label = "Scim"
 summary = "Resource types and attribute definitions"
 
 [[publications.family_info.planned]]
 id = "Doka.Scim.Protocol"
-label = "Doka.Scim.Protocol"
+label = "Protocol"
 summary = "Request parsing and validation"
 
 [[publications.family_info.planned]]
 id = "Doka.AspNetCore.Scim"
-label = "Doka.AspNetCore.Scim"
+label = "AspNetCore.Scim"
 summary = "HTTP endpoints for provisioning and discovery"
 
 [[publications.family_info.planned]]
 id = "Doka.EntityFrameworkCore.Scim"
-label = "Doka.EntityFrameworkCore.Scim"
+label = "EFCore.Scim"
 summary = "Resource storage and change history"
 
 [[publications.family_info.planned]]
 id = "Doka.EntityFrameworkCore.Scim.MySql"
-label = "Scim.MySql"
+label = "MySql"
 summary = "MySQL and MariaDB adapter"
 
 [[publications.family_info.planned]]
 id = "Doka.EntityFrameworkCore.Scim.PostgreSql"
-label = "Scim.PostgreSql"
+label = "PostgreSql"
 summary = "PostgreSQL adapter"
 
 [[publications.family_info.planned]]
 id = "Doka.EntityFrameworkCore.Scim.Sqlite"
-label = "Scim.Sqlite"
+label = "Sqlite"
 summary = "SQLite adapter"
 
 [[publications.family_info.planned]]
 id = "Doka.EntityFrameworkCore.Scim.SqlServer"
-label = "Scim.SqlServer"
+label = "SqlServer"
 summary = "SQL Server adapter"
 
 [[publications.family_info.planned]]
 id = "Doka.Scim.Testing"
-label = "Doka.Scim.Testing"
+label = "Testing"
 summary = "Test host and application assertions"
 
 # Motifs use the same local coordinates in both profiles. Only the consumer sets the orbit size.

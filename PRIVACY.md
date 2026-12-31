@@ -32,10 +32,11 @@ A first online refresh can collect without a prior capture or seed. Missing offl
 fail, and malformed existing captures remain fatal. This distinction does not authorize access to
 private source or relax the organization profile's configured collection scope.
 
-Published assets, both managed READMEs, the complete Pages artifact, and retained history are public.
-Removing content from current configuration does not erase earlier history or Git commits. Rolling
-retention is limited by `history_limit = 24`; separate migration recovery copies require their own
-access control. Review all affected publication and recovery surfaces when withdrawing information.
+Published assets, both managed READMEs, the complete Pages artifact, and retained history are
+public. Removing content from current configuration does not erase earlier history or Git commits.
+`docs/history/timeline.json` keeps project names permanently; separate migration recovery copies
+require their own access control. Review all affected publication and recovery surfaces when
+withdrawing information.
 
 The pinned browser runtime uses local resources without embedded analytics or external fonts.
 Following an external project or package link contacts its destination service. For upstream privacy

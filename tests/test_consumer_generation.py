@@ -42,17 +42,17 @@ class ReleasedGenerationTests(unittest.TestCase):
     def setUpClass(cls):
         """Require a complete installation when integration testing is explicitly enabled."""
         cls.installation = Path(os.environ["SOURCEFIELD_INSTALLATION"]).resolve()
-        for relative in ("sourcefield", "runtime/runtime-manifest.json", "runtime/pkg/sourcefield_wasm_bg.wasm"):
+        for relative in ("sourcefield", "runtime/runtime-manifest.json", "runtime/scene-renderer.js"):
             if not (cls.installation / relative).is_file():
                 raise RuntimeError(f"Released Sourcefield installation is incomplete: {relative}")
 
     def setUp(self):
-        """Copy consumer inputs and outputs; generation restores the excluded runtime package."""
+        """Copy consumer inputs and outputs; generation restores the untracked runtime files."""
         temporary = tempfile.TemporaryDirectory(prefix="doka-consumer-contract-")
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         for relative in ("config", "assets", "docs"):
-            ignore = shutil.ignore_patterns("pkg") if relative == "docs" else None
+            ignore = shutil.ignore_patterns("pkg", "runtime-manifest.json") if relative == "docs" else None
             shutil.copytree(ROOT / relative, self.root / relative, ignore=ignore)
 
         for relative in (*READMES, ".sourcefield-owned.json"):
@@ -134,7 +134,7 @@ class ReleasedGenerationTests(unittest.TestCase):
         self.assertEqual(self._history(), history)
         index = read_json(self.root / "docs/history/index.json")
         self.assertLessEqual(len(index["states"]), profile["collection"]["history_limit"])
-        self.assertEqual({entry["file"] for entry in index["states"]}, set(history) - {"index.json"})
+        self.assertEqual({entry["file"] for entry in index["states"]}, set(history) - {"index.json", index["timeline"]})
         self.assertEqual({node["id"] for node in state["nodes"] if node["kind"] == "project"}, {
             f"project:{organization['id']}/{project['id']}" for project in organization["projects"]
         })

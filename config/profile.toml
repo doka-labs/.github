@@ -22,7 +22,8 @@ include_archived = false
 collect_contributions = false
 collect_private_repository_count = false
 repository_limit = 100
-history_limit = 24
+history_daily_days = 90
+history_limit = 1024
 
 [render]
 width = 1800
