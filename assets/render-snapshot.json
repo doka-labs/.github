@@ -3,131 +3,131 @@
   "sources": [
     {
       "source": "github:org:doka-labs",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "github:release-policy:doka-labs/Doka.EntityFrameworkCore.Graph",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "github:release-policy:doka-labs/Doka.EntityFrameworkCore.MySql",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "github:release-policy:doka-labs/Doka.EntityFrameworkCore.NestedSet",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "github:release-policy:doka-labs/Doka.EntityFrameworkCore.SafeMigrations",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "github:release-policy:doka-labs/Doka.Scim",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "github:release-policy:doka-labs/Doka.Tabular",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "github:repositories:doka-labs",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.caching.mysql",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.graph",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.graph.mysql",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.graph.postgres",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.graph.sqlite",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.graph.sqlserver",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.mysql",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.mysql.nettopologysuite",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.nestedset",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.nestedset.mysql",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.nestedset.postgres",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.nestedset.sqlite",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.nestedset.sqlserver",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.safemigrations",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.safemigrations.mysql",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.safemigrations.postgresql",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.safemigrations.sqlite",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.entityframeworkcore.safemigrations.sqlserver",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.graph",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.nestedset",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.tabular",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:doka.tabular.entityframeworkcore",
-      "status": "live"
+      "status": "preview"
     },
     {
       "source": "nuget:owner:doka-labs",
-      "status": "live"
+      "status": "preview"
     }
   ],
-  "mode": "live",
-  "fetched_at": "2027-01-02T10:27:19.744038032Z",
+  "mode": "preview",
+  "fetched_at": "",
   "user": {
     "login": "",
     "display_name": null,

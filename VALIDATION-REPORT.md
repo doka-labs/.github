@@ -1,14 +1,14 @@
 # Validation
 
-On December 31, 2026 the local checks used the published Sourcefield `v0.3.0` CLI and browser
-runtime at `c51beca58960549e3f05001dcc6afe998d1780bf`. The release, both archives and the lock were
-verified against the upstream repository on macOS arm64.
+On January 2, 2027 the local checks used the published Sourcefield `v0.4.0` CLI and browser runtime
+at `741909cbb23147dd360edc6316b79cb0f0a294f5`. The release, both archives and the lock were verified
+against the upstream repository on macOS arm64.
 
 ## Profile and package evidence
 
 A strict live candidate used public GitHub and NuGet requests without credentials. A temporary
 checkout tracked the exact proposed organization manifest because strict generation rejects
-uncommitted changes to that file. All sources succeeded without warnings.
+uncommitted changes to that file. All sources succeeded.
 These values describe that run. Future refreshes resolve versions again.
 
 | Family | Versions and targets | Published IDs |
@@ -20,41 +20,35 @@ These values describe that run. Future refreshes resolve versions again.
 | Graph | 10.1.0 (.NET 10) | 6 |
 | Scim | 10.0.0-rc.2 (.NET 10), prerelease | 9 |
 
-The live candidate has 71 nodes, 184 edges and 31 published packages. The live canvas measured
-1800 by 1624. The organization hub counted seven public projects and one private project.
-RelationalLab remained unlinked. Compared with the published images, the text of the README artwork
-changed only in the Scim version. Both READMEs stayed the same.
+The live candidate has 78 nodes, 208 edges and 31 published packages. Package versions, downloads
+and release lines equal the page published with v0.3.0, and no earlier node is missing. The seven
+additional nodes are technologies. The organization hub counted seven public projects and one
+private project. RelationalLab remained unlinked.
 
-`import-history` read the committed states of this repository. The history covers 116 published days
-since September 6, 2026 with 94 full snapshots.
+The history covers 118 published days since September 6, 2026 with 94 full states in one file. The
+download totals of the last ten days equal the earlier daily record.
 
 ## Executed checks
 
 - The lock, reusable workflow, tooling checkout and executing identity matched. Both workflows
-  passed actionlint. All 22 consumer tests passed with the released installation, also on the state
-  left by a rehearsed refresh.
-- The offline and strict candidates passed artifact checks with the complete browser runtime. The
-  offline candidate has 62 nodes, 168 edges and 22 published packages. It keeps the nine Scim
-  packages planned because only a live query confirms them. Locked replay reproduced it exactly.
-- Chromium showed the live candidate without errors and without horizontal overflow at six sizes
-  from 1440 to 320 pixels.
-- The upstream browser checks for icons, packages, field and header passed on the live candidate. The
-  page checks expect an empty history, so they do not complete on this profile.
-- An isolated copy of the personal profile accepted the new manifest from its import capture. Without
-  further bindings, eleven technologies appear twice on its page. With them, none do. Its README and
-  the text of its image stay the same in both cases.
-- A publication rehearsal in a disposable clone staged the owned outputs and both READMEs. A second
-  run changed nothing. No repository publication or deployment was performed.
+  passed actionlint. All 23 consumer tests passed with the released installation, on the offline and
+  on the live output.
+- The offline and strict candidates passed artifact checks with the complete browser runtime. Both
+  have the same nodes, edges and packages.
+- The upstream browser checks passed on the offline and the live candidate. Every view opened without
+  errors at 1440 pixels. The open organization hub kept the whole field at 1440 and 390 pixels.
+- A publication rehearsal in a disposable clone staged only owned outputs and both READMEs. No
+  repository publication or deployment was performed.
 
 Representative commands actually run, with external paths abbreviated:
 
 ```sh
 SOURCEFIELD_INSTALLATION=/path/to/verified/installation \
-  python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+  python3 -B -m unittest discover -s tests -p 'test_*.py'
 
 python3 -B "$SOURCEFIELD_SOURCE/scripts/check_pin.py" \
   --lock sourcefield.lock.json --workflow .github/workflows/update-profile.yml \
-  --own-commit c51beca58960549e3f05001dcc6afe998d1780bf
+  --own-commit 741909cbb23147dd360edc6316b79cb0f0a294f5
 
 python3 -B "$SOURCEFIELD_SOURCE/scripts/consumer_candidate.py" \
   --source /path/to/consumer --destination /path/to/new/candidate \
@@ -73,11 +67,10 @@ node "$SOURCEFIELD_SOURCE/scripts/verify-browser.mjs" \
 
 ## Rollout
 
-The repository Actions policy includes the pinned generator. The personal profile imports the
-organization from `main` and already uses Sourcefield v0.3.0, so it can read the project connections.
-Publish this manifest first. Then add the bindings for the shared technologies to the personal
-profile together with a capture of the published manifest.
+Add the new reusable workflow commit to the repository Actions policy before the merge. The personal
+profile imports the organization from `main`. With v0.3.0 it cannot read the new format, so its
+refresh stops and its published page stays unchanged until it selects v0.4.0 as well.
 
-The checked-in output remains owned by Update SOURCEFIELD. After the merge, confirm Validate
-SOURCEFIELD, run Update SOURCEFIELD and check the organization page and Pages deployment. The local
-tests do not establish hosted token behavior or publication.
+The checked-in output is an offline preview of the retained observations. After the merge, confirm
+Validate SOURCEFIELD, run Update SOURCEFIELD and check the organization page and Pages deployment.
+The local tests do not establish hosted token behavior or publication.

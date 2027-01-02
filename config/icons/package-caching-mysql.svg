@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -42 84 84" data-radius="34" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" color="#7acfff" data-light-color="#03699b">
+  <g>
+    <circle cx="0" cy="0" r="33.5" fill="#080d18" data-light-fill="#f1f5f9" stroke="none" />
+  </g>
+  <g data-motion="orbit 46 0">
+    <path d="M26.7923655 -20.93249A34 34 0 1 1 4.7318855 -33.6691145" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.65" stroke-linejoin="miter" stroke-dasharray="0.5 1.92" />
+    <path d="M23.6403225 -18.4698445A30 30 0 1 1 4.175193 -29.708042" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="miter" />
+    <path d="M-15 -28.080762L-13.1813465 -27.030762L-13.1813465 -24.930762L-15 -23.880762L-16.8186535 -24.930762L-16.8186535 -27.030762Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="0.65" stroke-linecap="butt" />
+    <path d="M30 -2.1L31.8186535 -1.05L31.8186535 1.05L30 2.1L28.1813465 1.05L28.1813465 -1.05Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="0.65" stroke-linecap="butt" />
+    <path d="M15 23.880762L16.8186535 24.930762L16.8186535 27.030762L15 28.080762L13.1813465 27.030762L13.1813465 24.930762Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="0.65" stroke-linecap="butt" />
+    <path d="M-15 23.880762L-13.1813465 24.930762L-13.1813465 27.030762L-15 28.080762L-16.8186535 27.030762L-16.8186535 24.930762Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="0.65" stroke-linecap="butt" />
+    <path d="M-30 -2.1L-28.1813465 -1.05L-28.1813465 1.05L-30 2.1L-31.8186535 1.05L-31.8186535 -1.05Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="0.65" stroke-linecap="butt" />
+  </g>
+  <g>
+    <path d="M-16 -9L0 -18L16 -9L0 0ZM-16 0L0 9L16 0M-16 9L0 18L16 9" fill="none" stroke="currentColor" stroke-width="1.8" />
+    <path d="M0.875 -11.55L-7.175 0.7H-0.875L-2.975 11.55L7.175 -2.8H0.525Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="#080d18" data-light-stroke="#f1f5f9" stroke-width="4.8" />
+    <path d="M0.875 -11.55L-7.175 0.7H-0.875L-2.975 11.55L7.175 -2.8H0.525Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" fill-opacity="0.18" />
+  </g>
+</svg>

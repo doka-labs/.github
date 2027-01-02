@@ -1,18 +1,18 @@
 # Primary sources
 
-Selected release and consumer upgrade contracts checked on December 31, 2026. Upstream source
-documentation below was read at commit `c51beca58960549e3f05001dcc6afe998d1780bf`, the source of
-immutable release `v0.3.0`.
+Selected release and consumer upgrade contracts checked on January 2, 2027. Upstream source
+documentation below was read at commit `741909cbb23147dd360edc6316b79cb0f0a294f5`, the source of
+immutable release `v0.4.0`.
 These links explain the contracts; successful local or hosted execution requires separate evidence.
 
 | Consumer contract | Primary source |
 | --- | --- |
-| Matched release lock, verified shared installation, workflow pin, and candidate publication | [Pinned Sourcefield distribution](https://github.com/kdominic89/sourcefield/blob/c51beca58960549e3f05001dcc6afe998d1780bf/docs/distribution.md) |
-| Explicit destinations, retained/raw and effective render inputs, schema 2 replay, and recovery | [Pinned Sourcefield operations](https://github.com/kdominic89/sourcefield/blob/c51beca58960549e3f05001dcc6afe998d1780bf/docs/operations.md) |
-| Canonical content imports and consumer layout | [Pinned Sourcefield configuration](https://github.com/kdominic89/sourcefield/blob/c51beca58960549e3f05001dcc6afe998d1780bf/docs/configuration.md) |
-| Layered hub, project and provider artwork | [Pinned Sourcefield icons](https://github.com/kdominic89/sourcefield/blob/c51beca58960549e3f05001dcc6afe998d1780bf/docs/icons.md) |
-| Compact cards, plans and public release policies | [NuGet families](https://github.com/kdominic89/sourcefield/blob/c51beca58960549e3f05001dcc6afe998d1780bf/docs/families.md#release-lines) |
-| Caller-owned permissions, checked publication, and deployment order | [Pinned consumer workflow template](https://github.com/kdominic89/sourcefield/blob/c51beca58960549e3f05001dcc6afe998d1780bf/docs/consumer-workflow.yml.template) |
+| Matched release lock, verified shared installation, workflow pin, and candidate publication | [Pinned Sourcefield distribution](https://github.com/kdominic89/sourcefield/blob/741909cbb23147dd360edc6316b79cb0f0a294f5/docs/distribution.md) |
+| Explicit destinations, retained/raw and effective render inputs, schema 2 replay, and recovery | [Pinned Sourcefield operations](https://github.com/kdominic89/sourcefield/blob/741909cbb23147dd360edc6316b79cb0f0a294f5/docs/operations.md) |
+| Canonical content imports and consumer layout | [Pinned Sourcefield configuration](https://github.com/kdominic89/sourcefield/blob/741909cbb23147dd360edc6316b79cb0f0a294f5/docs/configuration.md) |
+| Layered hub, project and provider artwork | [Pinned Sourcefield icons](https://github.com/kdominic89/sourcefield/blob/741909cbb23147dd360edc6316b79cb0f0a294f5/docs/icons.md) |
+| Compact cards, plans and public release policies | [NuGet families](https://github.com/kdominic89/sourcefield/blob/741909cbb23147dd360edc6316b79cb0f0a294f5/docs/families.md#release-lines) |
+| Caller-owned permissions, checked publication, and deployment order | [Pinned consumer workflow template](https://github.com/kdominic89/sourcefield/blob/741909cbb23147dd360edc6316b79cb0f0a294f5/docs/consumer-workflow.yml.template) |
 | GitHub reusable workflow calling convention and immutable SHA references | [GitHub reusable workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows) |
 | Organization profile README placement | [GitHub organization profiles](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/customizing-your-organizations-profile) |
 | Pages artifact and deployment job requirements | [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) |

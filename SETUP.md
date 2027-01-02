@@ -13,7 +13,7 @@ Actions and repository publication permissions. In **Settings > Actions > Genera
 existing selected-actions policy, including this exact reusable workflow entry:
 
 ```text
-kdominic89/sourcefield/.github/workflows/generate.yml@c51beca58960549e3f05001dcc6afe998d1780bf
+kdominic89/sourcefield/.github/workflows/generate.yml@741909cbb23147dd360edc6316b79cb0f0a294f5
 ```
 
 Add this entry alongside the existing allowed patterns before running the upgraded workflow.
@@ -23,7 +23,7 @@ allow every external action. See
 
 The update workflow supports manual dispatch and the daily cron `17 3 * * *` (03:17 UTC).
 It calls Sourcefield's read-only reusable generator at
-`c51beca58960549e3f05001dcc6afe998d1780bf`, matching `sourcefield.lock.json`. Strict live collection
+`741909cbb23147dd360edc6316b79cb0f0a294f5`, matching `sourcefield.lock.json`. Strict live collection
 must succeed before publication. The caller uploads the complete candidate Pages artifact, checks
 the expected repository HEAD, publishes only owned output and selected READMEs, and then deploys.
 A push or pull request runs a read-only validation job using shared tooling from the same source SHA:
@@ -40,7 +40,7 @@ commit is still current. Otherwise run a fresh update.
 ## Optional local preview
 
 Local preview uses Python 3.11+ and shared tooling from a Sourcefield checkout at exactly
-`c51beca58960549e3f05001dcc6afe998d1780bf`. Confirm that checkout with `git rev-parse HEAD` before
+`741909cbb23147dd360edc6316b79cb0f0a294f5`. Confirm that checkout with `git rev-parse HEAD` before
 using its scripts. A shared installation must contain the verified native CLI and matching browser
 runtime selected by this consumer's lock. Reuse that installation across consumers; no per-repository
 manual installation or Rust build is needed.
@@ -51,7 +51,7 @@ network access and suitable read authentication:
 
 ```sh
 SOURCEFIELD_SOURCE=/path/to/pinned/sourcefield
-export SOURCEFIELD_INSTALLATION=/path/to/shared/sourcefield-v0.3.0
+export SOURCEFIELD_INSTALLATION=/path/to/shared/sourcefield-v0.4.0
 CONSUMER_REPOSITORY=/path/to/doka-labs
 
 python3 -B "$SOURCEFIELD_SOURCE/scripts/bootstrap_release.py" \
@@ -61,7 +61,7 @@ python3 -B "$SOURCEFIELD_SOURCE/scripts/bootstrap_release.py" \
 
 Keep existing installations intact. The bootstrap verifies the immutable release, archive digests,
 and attestations before publishing a matched CLI/runtime pair. See the pinned upstream
-[installation contract](https://github.com/kdominic89/sourcefield/blob/c51beca58960549e3f05001dcc6afe998d1780bf/docs/distribution.md#verified-installation).
+[installation contract](https://github.com/kdominic89/sourcefield/blob/741909cbb23147dd360edc6316b79cb0f0a294f5/docs/distribution.md#verified-installation).
 
 Check the consumer pin, then generate into a new external directory:
 
@@ -106,7 +106,7 @@ Omit `--offline` for a strict online refresh. Its first run can collect without 
 filesystem errors remain fatal; strict incomplete or failed collection leaves output unchanged.
 Without a usable dated prior capture,
 collection failure cannot succeed through fallback. The empty seed remains an initial direct native
-offline-authoring input. These rules apply to the selected published v0.3.0 release.
+offline-authoring input. These rules apply to the selected published v0.4.0 release.
 
 ## Consumer checks
 

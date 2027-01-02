@@ -7,15 +7,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SQL_SERVER_PACKAGE = "Doka.EntityFrameworkCore.SafeMigrations.SqlServer"
+# In display order, because the slots of the layout follow the order of the projects.
 PROJECT_CENTERS = {
     "mysql": [390, 375],
     "safe-migrations": [900, 300],
     "nested-set": [1410, 375],
-    "tabular": [194, 607],
     "graph": [1606, 607],
-    "workflows": [390, 846],
-    "scim": [900, 904],
     "relational-lab": [1410, 846],
+    "scim": [900, 904],
+    "workflows": [390, 846],
+    "tabular": [194, 607],
 }
 
 FAMILIES = ["mysql", "safe-migrations", "nested-set", "tabular", "graph", "scim"]
@@ -24,6 +25,16 @@ FAMILIES = ["mysql", "safe-migrations", "nested-set", "tabular", "graph", "scim"
 def read_toml(path):
     """Read an authored TOML document using the standard library."""
     return tomllib.loads(path.read_text(encoding="utf-8"))
+
+
+def label(project):
+    """Return the full name of a project as the page and the README show it."""
+    return project.get("full_name", project.get("prefix", "") + project.get("name", project["id"]))
+
+
+def families(organization):
+    """Map every project with packages to the packages that it lists."""
+    return {project["id"]: project["packages"] for project in organization["projects"] if "packages" in project}
 
 
 class AuthoredOrganizationTests(unittest.TestCase):
@@ -36,29 +47,27 @@ class AuthoredOrganizationTests(unittest.TestCase):
         organization = read_toml(ROOT / "config/organization.toml")
 
         # Act
-        imports = profile["imports"]
+        owner = organization["organization"]
 
         # Assert
-        self.assertEqual(imports, [{"id": organization["id"], "source": {
-            "kind": "local", "path": "organization.toml",
-        }}])
-        self.assertEqual(organization["id"], "doka-labs")
-        self.assertEqual(organization["owner"], "doka-labs")
-        self.assertEqual(profile["profile"]["organization"], organization["owner"])
-        self.assertEqual(profile["profile"]["username"], organization["owner"])
+        self.assertEqual(profile["imports"], [{"path": "organization.toml"}])
+        self.assertEqual(owner["id"], "doka-labs")
+        self.assertFalse({"account", "nuget_owner"} & owner.keys())
+        self.assertEqual(profile["profile"]["organization"], owner["id"])
+        self.assertEqual(profile["profile"]["username"], owner["id"])
         self.assertEqual(profile["profile"]["variant"], "organization")
-        self.assertEqual(organization["maintainer"], {
+        self.assertEqual(owner["maintainer"], {
             "username": "kdominic89",
             "role": "Administrator & Core Maintainer",
             "url": "https://github.com/kdominic89",
         })
-        self.assertFalse({"domains", "projects", "publications", "technologies", "maintainer"} & profile.keys())
-        self.assertFalse(any(key.startswith("maintainer") for key in profile["profile"]))
-        self.assertEqual(profile["collection"]["github_organizations"], [organization["owner"]])
-        self.assertEqual(profile["collection"]["nuget_owner"], organization["owner"])
+        self.assertFalse({"owner", "owners", "projects", "packages", "technologies", "order"} & profile.keys())
+        self.assertNotIn("maintainer", profile["profile"])
+        self.assertEqual(profile["collection"]["github_organizations"], [owner["id"]])
+        self.assertEqual(profile["collection"]["nuget_owner"], owner["id"])
         self.assertFalse(profile["collection"].get("github_user"))
         self.assertFalse(profile["collection"]["collect_contributions"])
-        self.assertFalse(profile["collection"]["collect_private_repository_count"])
+        self.assertFalse(profile["collection"].get("collect_private_repository_count"))
 
     def test_private_project_has_only_abstract_public_content(self):
         """RelationalLab remains an authored abstract project with no repository destination."""
@@ -66,28 +75,29 @@ class AuthoredOrganizationTests(unittest.TestCase):
         organization = read_toml(ROOT / "config/organization.toml")
 
         # Act
-        private_projects = [project for project in organization["projects"]
-                            if project["visibility"] == "private-abstract"]
+        private_projects = [project for project in organization["projects"] if "repository" not in project]
 
         # Assert
         self.assertEqual([project["id"] for project in private_projects], ["relational-lab"])
-        self.assertEqual(private_projects[0]["label"], "RelationalLab")
-        self.assertFalse({"url", "repository"} & private_projects[0].keys())
+        self.assertEqual(label(private_projects[0]), "RelationalLab")
+        self.assertFalse({"packages", "visibility"} & private_projects[0].keys())
 
     def test_compact_layout_keeps_project_orbits_independent_of_package_rows(self):
         """Package positions must adapt to the number of active majors and providers."""
         # Arrange
         profile = read_toml(ROOT / "config/profile.toml")
-        anchors = {f"project:doka-labs/{name}": point for name, point in PROJECT_CENTERS.items()}
+        organization = read_toml(ROOT / "config/organization.toml")
 
         # Act
-        layout = profile["layout"]
+        [hub] = profile["layout"]["hubs"]
 
         # Assert
-        self.assertEqual(profile["presentation"]["publication_layout"], "compact")
-        self.assertEqual(set(profile["presentation"]["curves"]), set(anchors))
-        self.assertEqual(layout["overrides"], {"domain:doka-labs": [900, 599], **anchors})
-        self.assertEqual(layout["radii"], {"domain:doka-labs": 95, **dict.fromkeys(anchors, 68)})
+        self.assertEqual(organization["order"]["projects"], list(PROJECT_CENTERS))
+        self.assertNotIn("publication_layout", profile["presentation"])
+        self.assertEqual(set(profile["layout"]), {"hubs"})
+        self.assertEqual((hub["id"], hub["at"], hub["size"], hub["project_size"]), ("doka-labs", [900, 599], 95, 68))
+        self.assertEqual([slot["at"] for slot in hub["slots"]], list(PROJECT_CENTERS.values()))
+        self.assertTrue(all("curve" in slot for slot in hub["slots"]))
 
     def test_release_policies_belong_only_to_the_six_public_package_projects(self):
         """Workflows has no NuGet family and private projects cannot supply public policies."""
@@ -96,73 +106,64 @@ class AuthoredOrganizationTests(unittest.TestCase):
         projects = {project["id"]: project for project in organization["projects"]}
 
         # Act
-        publications = organization["publications"]
+        published = families(organization)
 
         # Assert
-        self.assertEqual([item["id"] for item in publications], FAMILIES)
+        self.assertEqual(organization["order"]["release_lines"], FAMILIES)
+        self.assertEqual(set(published), set(FAMILIES))
         self.assertEqual(set(projects), set(PROJECT_CENTERS))
-        self.assertEqual(projects["workflows"]["display_stack"], ["GitHub Actions", "YAML"])
-        self.assertEqual(organization["repository_caption"]["source"], "selected-projects")
-        for family in publications:
-            project = projects[family["id"]]
-            self.assertEqual(project["visibility"], "public")
-            self.assertEqual(project["repository"], f"doka-labs/{family['label']}")
-            self.assertEqual(family["owner"], organization["owner"])
-            self.assertTrue(family["family_info"]["release_policy"])
+        self.assertEqual(projects["workflows"]["stack"], ["GitHub Actions", "YAML"])
+        self.assertEqual(organization["organization"]["repository_caption"], "selected-projects")
+        for identifier, family in published.items():
+            project = projects[identifier]
+            self.assertEqual(project["repository"], label(project))
+            self.assertTrue(project.get("show_in_readme", True))
+            self.assertTrue(family.get("release_lines", True))
+            self.assertNotIn("nuget_owner", family)
 
     def test_sql_server_badge_maps_to_the_published_adapter(self):
         """Compact badges retain their destinations independently of their row positions."""
         # Arrange
         organization = read_toml(ROOT / "config/organization.toml")
-        family = next(item for item in organization["publications"] if item["id"] == "safe-migrations")
-        info = family["family_info"]
 
         # Act
-        badge = next(item for item in info["badges"] if item["label"] == "SQL Server")
+        package = next(item for item in families(organization)["safe-migrations"]["known"]
+                       if item["id"] == SQL_SERVER_PACKAGE)
 
         # Assert
-        self.assertEqual(badge["package"], SQL_SERVER_PACKAGE)
-        self.assertEqual(badge["icon"], "provider-sqlserver")
-        self.assertIn(badge["icon"], organization["icons"])
-        package = next(item for item in family["packages"] if item["id"] == SQL_SERVER_PACKAGE)
-        self.assertEqual(package["url"], f"https://www.nuget.org/packages/{SQL_SERVER_PACKAGE}/")
+        self.assertEqual(package["badge"], "sql-server")
+        for icon in ("badges/sql-server.svg", "provider-sql-server.svg"):
+            self.assertTrue((ROOT / "config/icons" / icon).is_file(), icon)
 
-    def test_scim_plans_carry_no_assumed_release_or_destination(self):
-        """Only verified registry observations can promote an authored plan."""
+    def test_published_scim_packages_are_not_marked_as_planned(self):
+        """Released packages stay visible without a new registry observation."""
         # Arrange
         organization = read_toml(ROOT / "config/organization.toml")
-        scim = next(item for item in organization["publications"] if item["id"] == "scim")
 
         # Act
-        plans = scim["family_info"]["planned"]
+        packages = families(organization)["scim"]["known"]
 
         # Assert
-        self.assertEqual(scim["packages"], [])
-        self.assertEqual(len(plans), 9)
-        self.assertEqual({plan["id"] for plan in plans}, set(scim["family_info"]["package_icons"]))
-        for plan in plans:
-            self.assertEqual(set(plan), {"id", "label", "summary"})
+        self.assertEqual(len(packages), 9)
+        for package in packages:
+            self.assertLessEqual(package.keys(), {"id", "name", "summary", "badge", "icon"})
 
-    def test_every_project_connection_names_a_declared_technology_and_package(self):
+    def test_every_project_connection_names_a_purpose_and_an_own_package(self):
         """Each project explains its technologies, and package connections stay in its own family."""
         # Arrange
         organization = read_toml(ROOT / "config/organization.toml")
-        technologies = {item["id"] for item in organization["technologies"]}
-        packages = {
-            family["id"]: {item["id"] for item in (*family["packages"], *family["family_info"].get("planned", []))}
-            for family in organization["publications"]
-        }
+        packages = {identifier: {item["id"] for item in family["known"]}
+                    for identifier, family in families(organization).items()}
 
         # Act
         connections = [(project["id"], item) for project in organization["projects"]
-                       for item in project.get("connections", [])]
+                       for role in ("built", "integrates", "supports") for item in project.get(role, [])]
 
         # Assert
         self.assertEqual({identifier for identifier, _ in connections}, set(PROJECT_CENTERS))
-        self.assertEqual({item["technology"] for _, item in connections}, technologies)
         for identifier, item in connections:
-            self.assertIn(item["role"], {"implemented-with", "integrates", "targets"}, identifier)
-            self.assertTrue(item["purpose"].strip(), identifier)
+            self.assertTrue(item["for"].strip(), identifier)
+            self.assertTrue(item["with"], identifier)
             if "package" in item:
                 self.assertIn(item["package"], packages[identifier])
 
@@ -172,15 +173,16 @@ class AuthoredOrganizationTests(unittest.TestCase):
         directory = ROOT / "docs/history"
 
         # Act
-        index = json.loads((directory / "index.json").read_text(encoding="utf-8"))
-        timeline = json.loads((directory / index["timeline"]).read_text(encoding="utf-8"))
-        archives = {path.name for path in directory.glob("*.json")} - {"index.json", index["timeline"]}
+        lines = (directory / "history.jsonl").read_text(encoding="utf-8").splitlines()
+        records = [json.loads(line) for line in lines]
+        days = [record["at"][:10] for record in records]
 
         # Assert
-        self.assertEqual(index["schema_version"], 3)
-        self.assertEqual(timeline["dates"][0], "2026-09-06")
-        self.assertGreaterEqual(len(timeline["dates"]), 116)
-        self.assertEqual({item["file"] for item in index["states"]}, archives)
+        self.assertEqual([path.name for path in directory.iterdir()], ["history.jsonl"])
+        self.assertEqual(records[0]["version"], 1)
+        self.assertEqual(days[0], "2026-09-06")
+        self.assertEqual(days, sorted(days))
+        self.assertGreaterEqual(len(set(days)), 116)
 
 
 if __name__ == "__main__":

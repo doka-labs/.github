@@ -10,7 +10,9 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from test_consumer_contract import FAMILIES, PROJECT_CENTERS, ROOT, SQL_SERVER_PACKAGE, read_toml
+from test_consumer_contract import (
+    FAMILIES, PROJECT_CENTERS, ROOT, SQL_SERVER_PACKAGE, families, read_toml,
+)
 
 READMES = ("README.md", "profile/README.md")
 REPLAY_INPUTS = {
@@ -86,7 +88,7 @@ class ReleasedGenerationTests(unittest.TestCase):
         return {relative: (self.root / relative).read_bytes() for relative in sorted(paths)}
 
     def _history(self):
-        """Capture every retained archive and the historical index byte for byte."""
+        """Capture the recorded history byte for byte."""
         return {path.name: path.read_bytes() for path in (self.root / "docs/history").iterdir() if path.is_file()}
 
     def _assert_generation_record(self):
@@ -121,8 +123,8 @@ class ReleasedGenerationTests(unittest.TestCase):
         """Repeated consumer generation preserves all retained states and managed output bytes."""
         # Arrange
         history = self._history()
-        profile = read_toml(self.root / "config/profile.toml")
         organization = read_toml(self.root / "config/organization.toml")
+        owner = organization["organization"]
         self._generate()
         outputs = self._owned_outputs()
 
@@ -132,18 +134,16 @@ class ReleasedGenerationTests(unittest.TestCase):
         # Assert
         self.assertEqual(self._owned_outputs(), outputs)
         self.assertEqual(self._history(), history)
-        index = read_json(self.root / "docs/history/index.json")
-        self.assertLessEqual(len(index["states"]), profile["collection"]["history_limit"])
-        self.assertEqual({entry["file"] for entry in index["states"]}, set(history) - {"index.json", index["timeline"]})
+        self.assertEqual(set(history), {"history.jsonl"})
         self.assertEqual({node["id"] for node in state["nodes"] if node["kind"] == "project"}, {
-            f"project:{organization['id']}/{project['id']}" for project in organization["projects"]
+            f"project:{owner['id']}/{project['id']}" for project in organization["projects"]
         })
         self.assertTrue({
-            f"package:{package['id']}" for publication in organization["publications"]
-            for package in publication["packages"]
+            f"package:{package['id']}" for family in families(organization).values()
+            for package in family["known"] if not package.get("planned")
         }.issubset({node["id"] for node in state["nodes"] if node["kind"] == "package"}))
-        self.assertEqual(state["profile"]["maintainer"], organization["maintainer"])
-        self.assertEqual(state["profile"]["organization"], organization["owner"])
+        self.assertEqual(state["profile"]["maintainer"], owner["maintainer"])
+        self.assertEqual(state["profile"]["organization"], owner["id"])
         private = next(node for node in state["nodes"] if node["id"].endswith("/relational-lab"))
         self.assertIsNone(private["url"])
         for relative in READMES:
@@ -151,17 +151,11 @@ class ReleasedGenerationTests(unittest.TestCase):
             self.assertIn(f"| {private['label']} | {private['summary']} |", readme)
             self.assertNotIn(f"[{private['label']}]", readme)
 
-    def test_shorter_history_is_preserved_without_filling_the_retention_cap(self):
-        """A retention limit is an upper bound, including when only one archive exists."""
+    def test_shorter_history_is_preserved(self):
+        """Offline generation keeps a history with a single recorded state as it is."""
         # Arrange
-        index_path = self.root / "docs/history/index.json"
-        index = read_json(index_path)
-        retained = index["states"][:1]
-        for entry in index["states"][1:]:
-            (index_path.parent / entry["file"]).unlink()
-
-        index["states"] = retained
-        index_path.write_text(json.dumps(index) + "\n", encoding="utf-8")
+        path = self.root / "docs/history/history.jsonl"
+        path.write_bytes(path.read_bytes().splitlines(keepends=True)[0])
         # Adopt this deliberately shortened fixture once so its ownership matches the initial history.
         (self.root / ".sourcefield-owned.json").unlink()
         self._generate("--adopt-existing")
@@ -172,7 +166,7 @@ class ReleasedGenerationTests(unittest.TestCase):
 
         # Assert
         self.assertEqual(self._history(), history)
-        self.assertEqual(read_json(index_path)["states"], retained)
+        self.assertEqual(len(path.read_bytes().splitlines()), 1)
 
     def test_offline_preview_preserves_dated_source_and_records_distinct_effective_input(self):
         """Preview preserves the actual public Live capture while binding its separate undated rendering input."""
@@ -275,13 +269,29 @@ class ReleasedGenerationTests(unittest.TestCase):
         self.assertLess(cards[0]["y"], cards[3]["y"])
         self.assertEqual(nodes[f"package:{SQL_SERVER_PACKAGE}"]["url"],
                          f"https://www.nuget.org/packages/{SQL_SERVER_PACKAGE}/")
+        badges = nodes["publication:doka-labs/safe-migrations"]["family_info"]["badges"]
+        self.assertEqual(next(item["package"] for item in badges if item["label"] == "SQL Server"),
+                         SQL_SERVER_PACKAGE)
+
+    def test_every_technology_has_one_name_and_an_official_page(self):
+        """A misspelled technology would appear without a link or as a second entry."""
+        # Act
+        state = self._generate()
+
+        # Assert
+        technologies = [node for node in state["nodes"] if node["kind"] == "technology"]
+        labels = [node["label"] for node in technologies]
+        self.assertEqual(len(set(labels)), len(labels))
+        for node in technologies:
+            self.assertTrue((node["url"] or "").startswith("https://"), node["id"])
 
     def _set_release_fixture(self):
         """Supply fixed observations independent of the last scheduled refresh or future Scim releases."""
         path = self.root / "assets/source-snapshot.json"
         capture = read_json(path)
         organization = read_toml(self.root / "config/organization.toml")
-        packages = {family["id"]: family["packages"] for family in organization["publications"]}
+        packages = {identifier: [item for item in family["known"] if not item.get("planned")]
+                    for identifier, family in families(organization).items()}
 
         def line(family, major, targets):
             """Model one stable version shared by every member of this family."""
@@ -291,7 +301,7 @@ class ReleasedGenerationTests(unittest.TestCase):
 
         capture["packages"] = [
             {"owner": "doka-labs", "id": item["id"], "version": "1.0.7" if key == "tabular" else "11.0.7",
-             "url": item["url"]}
+             "url": f"https://www.nuget.org/packages/{item['id']}/"}
             for key, members in packages.items() for item in members
         ]
 
@@ -314,7 +324,7 @@ class ReleasedGenerationTests(unittest.TestCase):
         state = self._generate("--adopt-existing")
 
         # Assert
-        self.assertEqual(state["stats"]["package_count"], 22)
+        self.assertEqual(state["stats"]["package_count"], 31)
         for theme in ("dark", "light", "static"):
             svg = ET.parse(self.root / f"assets/sourcefield.{theme}.svg")
             links = {a.get("href") for a in svg.findall(".//{*}a")}
@@ -324,8 +334,8 @@ class ReleasedGenerationTests(unittest.TestCase):
             targets = [text.text for text in svg.findall(".//{*}text[@data-part='framework']")]
             self.assertEqual(targets.count(".NET 10 / 11"), 1)
 
-    def test_unpublished_scim_has_no_registry_link_or_version(self):
-        """The project remains accessible even while all nine packages are plans."""
+    def test_published_scim_keeps_its_nine_packages_and_registry_links(self):
+        """A preview shows the released packages like a live refresh."""
         # Arrange
         self._set_release_fixture()
 
@@ -333,19 +343,16 @@ class ReleasedGenerationTests(unittest.TestCase):
         state = self._generate("--adopt-existing")
 
         # Assert
-        self.assertFalse(any("scim" in package["id"].lower() for package in state["packages"]))
+        self.assertEqual(sum("scim" in package["id"].lower() for package in state["packages"]), 9)
         svg = ET.parse(self.root / "assets/sourcefield.dark.svg")
         versions = [item.text for item in svg.findall(".//{*}text[@data-part='version']")]
-        self.assertIn("Planned", versions)
-        for link in svg.findall(".//{*}a"):
-            href = link.get("href", "").lower()
-            self.assertFalse("nuget.org/packages/" in href and "scim" in href)
+        self.assertNotIn("Planned", versions)
 
         for relative in READMES:
             readme = (self.root / relative).read_text(encoding="utf-8")
             self.assertIn("[Doka.Scim](https://github.com/doka-labs/Doka.Scim)", readme)
-            self.assertIn("Doka.Scim (planned)", readme)
-            self.assertNotIn("nuget.org/packages/Doka.Scim", readme)
+            self.assertNotIn("(planned)", readme)
+            self.assertIn("nuget.org/packages/Doka.Scim", readme)
 
     def test_hidden_project_cannot_supply_a_public_release_policy(self):
         """Reject an invalid policy before replacing a valid publication."""
@@ -355,7 +362,9 @@ class ReleasedGenerationTests(unittest.TestCase):
         path = self.root / "config/organization.toml"
         text = path.read_text(encoding="utf-8")
         header, mysql, following = text.split("[[projects]]", 2)
-        hidden = mysql.replace("show_in_readme = true", "show_in_readme = false", 1)
+        # Without an explicit policy, a hidden project would simply have no release lines.
+        hidden = mysql.replace("[projects.packages]", "show_in_readme = false\n\n[projects.packages]\n"
+                               "release_lines = true", 1)
         path.write_text("[[projects]]".join((header, hidden, following)), encoding="utf-8")
 
         # Act

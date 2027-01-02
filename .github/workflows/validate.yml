@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: kdominic89/sourcefield
-          ref: c51beca58960549e3f05001dcc6afe998d1780bf
+          ref: 741909cbb23147dd360edc6316b79cb0f0a294f5
           path: .sourcefield-tools
           persist-credentials: false
       - name: Verify the consumer lock and workflow reference
@@ -26,7 +26,7 @@ jobs:
           python3 -B .sourcefield-tools/scripts/check_pin.py
           --lock sourcefield.lock.json
           --workflow .github/workflows/update-profile.yml
-          --own-commit c51beca58960549e3f05001dcc6afe998d1780bf
+          --own-commit 741909cbb23147dd360edc6316b79cb0f0a294f5
       - name: Verify the released CLI and matching browser runtime
         env:
           GH_TOKEN: ${{ github.token }}
