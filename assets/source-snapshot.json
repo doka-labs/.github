@@ -34,6 +34,10 @@
       "status": "live"
     },
     {
+      "source": "nuget:doka.aspnetcore.scim",
+      "status": "live"
+    },
+    {
       "source": "nuget:doka.caching.mysql",
       "status": "live"
     },
@@ -106,11 +110,43 @@
       "status": "live"
     },
     {
+      "source": "nuget:doka.entityframeworkcore.scim",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.entityframeworkcore.scim.mysql",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.entityframeworkcore.scim.postgresql",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.entityframeworkcore.scim.sqlite",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.entityframeworkcore.scim.sqlserver",
+      "status": "live"
+    },
+    {
       "source": "nuget:doka.graph",
       "status": "live"
     },
     {
       "source": "nuget:doka.nestedset",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.scim",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.scim.protocol",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.scim.testing",
       "status": "live"
     },
     {
@@ -127,7 +163,7 @@
     }
   ],
   "mode": "live",
-  "fetched_at": "2027-01-02T10:27:19.744038032Z",
+  "fetched_at": "2027-01-02T19:04:40.821233442Z",
   "user": {
     "login": "",
     "display_name": null,
@@ -157,7 +193,7 @@
       "forks": 0,
       "archived": false,
       "fork": false,
-      "pushed_at": "2027-01-01T11:10:14Z"
+      "pushed_at": "2027-01-02T19:03:24Z"
     },
     {
       "owner": "doka-labs",

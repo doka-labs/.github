@@ -3,131 +3,167 @@
   "sources": [
     {
       "source": "github:org:doka-labs",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "github:release-policy:doka-labs/Doka.EntityFrameworkCore.Graph",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "github:release-policy:doka-labs/Doka.EntityFrameworkCore.MySql",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "github:release-policy:doka-labs/Doka.EntityFrameworkCore.NestedSet",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "github:release-policy:doka-labs/Doka.EntityFrameworkCore.SafeMigrations",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "github:release-policy:doka-labs/Doka.Scim",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "github:release-policy:doka-labs/Doka.Tabular",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "github:repositories:doka-labs",
-      "status": "preview"
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.aspnetcore.scim",
+      "status": "live"
     },
     {
       "source": "nuget:doka.caching.mysql",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.graph",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.graph.mysql",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.graph.postgres",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.graph.sqlite",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.graph.sqlserver",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.mysql",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.mysql.nettopologysuite",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.nestedset",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.nestedset.mysql",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.nestedset.postgres",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.nestedset.sqlite",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.nestedset.sqlserver",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.safemigrations",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.safemigrations.mysql",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.safemigrations.postgresql",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.safemigrations.sqlite",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.entityframeworkcore.safemigrations.sqlserver",
-      "status": "preview"
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.entityframeworkcore.scim",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.entityframeworkcore.scim.mysql",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.entityframeworkcore.scim.postgresql",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.entityframeworkcore.scim.sqlite",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.entityframeworkcore.scim.sqlserver",
+      "status": "live"
     },
     {
       "source": "nuget:doka.graph",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.nestedset",
-      "status": "preview"
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.scim",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.scim.protocol",
+      "status": "live"
+    },
+    {
+      "source": "nuget:doka.scim.testing",
+      "status": "live"
     },
     {
       "source": "nuget:doka.tabular",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:doka.tabular.entityframeworkcore",
-      "status": "preview"
+      "status": "live"
     },
     {
       "source": "nuget:owner:doka-labs",
-      "status": "preview"
+      "status": "live"
     }
   ],
-  "mode": "preview",
-  "fetched_at": "",
+  "mode": "live",
+  "fetched_at": "2027-01-02T19:04:40.821233442Z",
   "user": {
     "login": "",
     "display_name": null,
@@ -157,7 +193,7 @@
       "forks": 0,
       "archived": false,
       "fork": false,
-      "pushed_at": "2027-01-01T11:10:14Z"
+      "pushed_at": "2027-01-02T19:03:24Z"
     },
     {
       "owner": "doka-labs",
