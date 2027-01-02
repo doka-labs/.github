@@ -43,36 +43,34 @@ Missing offline/replay observations or required import captures fail without see
 first online refresh may collect without a prior capture or seed; malformed existing captures,
 unsupported snapshot schemas, and filesystem errors remain fatal. `config/offline-snapshot.json`
 remains an initial direct native offline-authoring seed. Offline, no-history, and replay runs retain
-existing archive/index bytes; allowed live generation applies the configured retention. Strict live
+the history file unchanged; live generation adds the new state. Strict live
 failures block scheduled publication; investigate source status instead of deleting warnings or
 treating fallback observations as current.
 
 ## Release lines
 
-Keep `release_policy = true` in each NuGet family's `family_info` table. The family and its
-public project share an ID. Maintain active package majors and branch targets in the project
+Public projects with NuGet packages show release lines without a setting. Maintain active package majors and branch targets in the project
 repository. A multi-target branch still represents one release line. Never copy observed
 versions into this manifest. The existing workflow token covers the public policy reads.
 
-Scim starts with planned IDs. After publication, verify the owner, detected package links
-and counts in both READMEs and the SVG. Move confirmed entries into `packages` to retain
-their links independently of future discovery. Preserve the package IDs used by the badges.
+Mark a package with `planned = true` before its first publication. After publication, verify the
+owner, package links and counts in both READMEs and the SVG. Then remove `planned = true`, so the
+package stays visible in previews as well. Preserve the package IDs used by the badges.
 See [release line behavior](SOURCES.md) for the pinned generator contract.
 
 ## Technologies and connections
 
-Declare every technology once in the `technologies` list. Each project explains its technologies in
-`connections` with a role and a short purpose. Name a `package` when only that package needs the
-technology. Its connection appears once the package is part of the inventory.
+Each project lists its technologies under `built`, `integrates` and `supports`, grouped by a short
+purpose. Name a `package` when only that package needs the technology. Its connection appears once
+the package is part of the inventory.
 
-The personal profile shares technologies through `[shared_technologies]`. Publish a new technology
-here first, because the personal profile rejects a binding without its canonical definition. Then
-bind it there if the profile already has a technology with the same meaning. Without the binding,
-that technology appears twice on the personal page.
+Use the name from the Sourcefield catalog where one exists. Label, group and official link then
+follow from it. Only other names and deviations belong in `[technologies]`. The personal profile
+recognizes the same name as the same technology, so nothing has to be linked there.
 
 ## Repository caption
 
-The canonical manifest owns `repository_caption = { source = "selected-projects" }`.
+The canonical manifest owns `repository_caption = "selected-projects"`.
 The organization hub shows `7 public / 1 private repos` in SVG text and its accessible label.
 This counts the eight curated projects, including the private, unlinked RelationalLab; it is not
 an account inventory and needs no token for private repositories. Both profiles import this
@@ -92,18 +90,17 @@ Actions intact. Ordinary content refreshes do not upgrade the generator.
 
 Upgrade every importer before publishing a newly supported field in the canonical manifest.
 The personal profile imports `config/organization.toml` from this repository's `main`.
-Its lock and workflows must select at least `v0.3.0`, because earlier generators reject project
-connections. Keep the existing personal layout until
+Its lock and workflows must select at least `v0.4.0`, because earlier generators cannot read
+this configuration format. Keep the existing personal layout until
 its own design change is ready. Test both profiles with the same canonical organization.
 
 A pin upgrade leaves the currently published generated output intact. The next Update SOURCEFIELD
 run regenerates output and replay records using the new CLI/runtime pair. Validate a separate
 candidate first; do not publish an offline Preview merely to replace the generator identity.
 
-To roll back to `v0.2.0`, remove the project connections and the daily history settings. Then
-restore a compatible manifest and layout, both workflow pins, the lock, captures, generated output,
-retained history and ownership inventory together. Sourcefield v0.2.0 rejects the connections, the
-daily history and its larger limit.
+To roll back to `v0.3.0`, restore the complete revision from before the upgrade: manifest, layout,
+both workflow pins, lock, captures, generated output, history and ownership inventory. Sourcefield
+v0.3.0 cannot read the new configuration format or the history file.
 
 Shared tooling must come from the selected commit. `docs/runtime-manifest.json`, installations,
 caches, and `dist/` remain ignored. The Pages artifact includes the complete runtime. Keep
@@ -132,17 +129,16 @@ Verify the served page after the deployment completes; local checks do not estab
 
 The migration preserves the facts and timestamps of the retained legacy archives in schema 3.
 Original working files, matching runtime, and Git history have a separate external recovery copy.
-The history covers the published days since September 6, 2026. The indexed snapshots and
-`docs/history/timeline.json` are the retained history to protect. Live generation applies
-`history_daily_days = 90` and `history_limit = 1024`. Older full snapshots become weekly, but the
-daily record in the timeline is permanent. It contains the names of all projects. Keep captured
+The history covers the published days since September 6, 2026. Protect
+`docs/history/history.jsonl`, which holds every published state permanently. It contains the names
+of all projects. Keep captured
 inputs, generation records, and the generated ownership inventory tracked so a previous consumer
 revision and its immutable release can be replayed. Restore retained source and effective render
 snapshots together with their matching generation record.
 
 For interrupted generation, preserve the transaction journal and recovery material and confirm no
 writer remains. Follow the pinned upstream
-[recovery procedure](https://github.com/kdominic89/sourcefield/blob/c51beca58960549e3f05001dcc6afe998d1780bf/docs/operations.md#publication-and-interruption),
+[recovery procedure](https://github.com/kdominic89/sourcefield/blob/741909cbb23147dd360edc6316b79cb0f0a294f5/docs/operations.md#publication-and-interruption),
 including exact lock-token verification when a lock exists. Restore the complete matching runtime,
-data, and index set. Do not remove a stale lock or mix old executable/new state without diagnosis.
+data, and history set. Do not remove a stale lock or mix old executable/new state without diagnosis.
 Actions artifacts are temporary operational copies; retain separate recovery material when required.

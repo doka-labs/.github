@@ -21,11 +21,11 @@
 | [Doka.EntityFrameworkCore.MySql](https://github.com/doka-labs/Doka.EntityFrameworkCore.MySql) | MySQL and MariaDB provider | C# / .NET / EF Core |
 | [Doka.EntityFrameworkCore.SafeMigrations](https://github.com/doka-labs/Doka.EntityFrameworkCore.SafeMigrations) | Migration safety checks | C# / .NET / EF Core |
 | [Doka.EntityFrameworkCore.NestedSet](https://github.com/doka-labs/Doka.EntityFrameworkCore.NestedSet) | Ordered hierarchies | C# / .NET / EF Core |
-| [Doka.Tabular](https://github.com/doka-labs/Doka.Tabular) | CSV and Excel import and export | C# / .NET |
 | [Doka.EntityFrameworkCore.Graph](https://github.com/doka-labs/Doka.EntityFrameworkCore.Graph) | Graph queries and paths | C# / .NET / EF Core |
-| [workflows](https://github.com/doka-labs/workflows) | Shared CI/CD workflows | GitHub Actions / YAML |
-| [Doka.Scim](https://github.com/doka-labs/Doka.Scim) | SCIM 2.0 provisioning | C# / ASP.NET Core / EF Core |
 | RelationalLab | Relational database testing | C# / .NET / JavaScript |
+| [Doka.Scim](https://github.com/doka-labs/Doka.Scim) | SCIM 2.0 provisioning | C# / ASP.NET Core / EF Core |
+| [workflows](https://github.com/doka-labs/workflows) | Shared CI/CD workflows | GitHub Actions / YAML |
+| [Doka.Tabular](https://github.com/doka-labs/Doka.Tabular) | CSV and Excel import and export | C# / .NET |
 <!-- sourcefield:projects:end -->
 <!-- sourcefield:packages:start -->
 ### NuGet

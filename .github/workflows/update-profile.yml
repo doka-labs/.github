@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   generate:
-    uses: kdominic89/sourcefield/.github/workflows/generate.yml@c51beca58960549e3f05001dcc6afe998d1780bf
+    uses: kdominic89/sourcefield/.github/workflows/generate.yml@741909cbb23147dd360edc6316b79cb0f0a294f5
     with:
       config: config/profile.toml
       # Organization profiles select both; personal profiles select only README.md.

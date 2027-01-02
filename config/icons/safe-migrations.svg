@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-85 -85 170 170" data-radius="68" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" color="#ffbd7a" data-light-color="#9a4809">
+  <g>
+    <circle cx="0" cy="0" r="67" fill="#080d18" data-light-fill="#f1f5f9" stroke="none" />
+  </g>
+  <g data-motion="orbit 39 0">
+    <path d="M53.584731 -41.86498A68 68 0 1 1 9.463771 -67.338229" fill="none" stroke="currentColor" stroke-width="1" opacity="0.65" stroke-linejoin="miter" stroke-dasharray="1 3.84" />
+  </g>
+  <g data-motion="orbit 66 0 reverse">
+    <path d="M47.280645 -36.939689A60 60 0 1 1 8.350386 -59.416084" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" />
+    <path d="M-30 -56.161524L-26.362693 -54.061524L-26.362693 -49.861524L-30 -47.761524L-33.637307 -49.861524L-33.637307 -54.061524Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="1.3" stroke-linecap="butt" />
+    <path d="M60 -4.2L63.637307 -2.1L63.637307 2.1L60 4.2L56.362693 2.1L56.362693 -2.1Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="1.3" stroke-linecap="butt" />
+    <path d="M30 47.761524L33.637307 49.861524L33.637307 54.061524L30 56.161524L26.362693 54.061524L26.362693 49.861524Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="1.3" stroke-linecap="butt" />
+    <path d="M-30 47.761524L-26.362693 49.861524L-26.362693 54.061524L-30 56.161524L-33.637307 54.061524L-33.637307 49.861524Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="1.3" stroke-linecap="butt" />
+    <path d="M-60 -4.2L-56.362693 -2.1L-56.362693 2.1L-60 4.2L-63.637307 2.1L-63.637307 -2.1Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="1.3" stroke-linecap="butt" />
+  </g>
+  <g>
+    <path d="M0 -46L32 -32V-4Q32 19 0 39Q-32 19 -32 -4V-32ZM-16 -15H16M7 -24L16 -15L7 -6M-16 8H16M7 -1L16 8L7 17" fill="none" stroke="currentColor" stroke-width="3.7" />
+  </g>
+</svg>

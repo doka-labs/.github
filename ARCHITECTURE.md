@@ -3,7 +3,7 @@
 This repository is the configuration and public output consumer for the doka-labs organization
 profile. Sourcefield owns generation and the browser runtime in
 [kdominic89/sourcefield](https://github.com/kdominic89/sourcefield). The consumer selects immutable
-release `v0.3.0`, source commit `c51beca58960549e3f05001dcc6afe998d1780bf`.
+release `v0.4.0`, source commit `741909cbb23147dd360edc6316b79cb0f0a294f5`.
 
 ## Ownership
 
@@ -73,16 +73,15 @@ Offline updates require the retained observation capture; they do not substitute
 first-authoring seed. A first online refresh may collect without a prior capture or seed. Malformed
 existing captures, missing required imports, and strict collection failures prevent publication.
 Preview and fallback data must not be relabeled as live. Offline, replay, and no-history generation
-retain the existing archive/index bytes; a successful live refresh applies the configured retention.
+keep the history file unchanged; a successful live refresh adds the new state.
 
 Migration converts retained legacy state and archives to schema 3 while preserving their facts
 and timestamps. A complete original recovery copy is kept outside the repository. Recover a
 complete matching data/runtime set; see [Maintenance](MAINTAINING.md).
 
 `import-history` added the published days since September 6, 2026 from this repository's Git
-history. `docs/history/timeline.json` keeps package counters and dated changes for every day without
-a limit. Full snapshots stay daily for `history_daily_days = 90` and weekly before that, up to
-`history_limit = 1024`. Days on which a project or package appeared or disappeared are never dropped.
+history. `docs/history/history.jsonl` holds every published state. Its first line is complete, and
+each later line holds only what changed. No state is removed, and there is nothing to configure.
 
 README SVGs are image surfaces. Accessible project/package links and the Pages link remain outside
 them. Pages provides the interactive field, semantic navigation, pause, and reduced-motion behavior

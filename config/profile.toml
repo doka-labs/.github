@@ -1,81 +1,42 @@
-# Profile-specific layout and collection; shared content lives in organization.toml.
-
-schema_version = 1
+schema_version = 3
 
 [profile]
 variant = "organization"
 username = "doka-labs"
-display_name = "doka-labs"
 organization = "doka-labs"
 headline = "Libraries and tools for .NET and relational databases."
-tagline = "Libraries and tools for .NET and relational databases."
 pages_url = "https://doka-labs.github.io/.github/"
 source_url = "https://github.com/doka-labs/.github"
 
 [collection]
 nuget_owner = "doka-labs"
 github_organizations = ["doka-labs"]
-discover_public_repositories = true
-visualize_discovered_repositories = false
-include_forks = false
-include_archived = false
 collect_contributions = false
-collect_private_repository_count = false
-repository_limit = 100
-history_daily_days = 90
-history_limit = 1024
 
-[render]
-width = 1800
+[readme]
 height = 1552
-motion_seconds = 32
-detail_level = "abstract"
-show_activity_orbit = true
-show_state_hash = false
-show_interests_in_readme = false
-show_technology_labels = true
-
-[presentation]
-main_stack = ["C#", ".NET", "EF Core"]
-supporting_stack = ["MySQL", "MariaDB", "PostgreSQL", "SQLite", "SQL Server"]
-publication_layout = "compact"
-
-# The control points belong to this canvas. The personal profile has a separate layout.
-[presentation.curves]
-"project:doka-labs/mysql" = [[625, 457], [605, 315]]
-"project:doka-labs/safe-migrations" = [[745, 408], [719, 293]]
-"project:doka-labs/nested-set" = [[1175, 457], [1195, 315]]
-"project:doka-labs/tabular" = [[658, 594], [532, 548]]
-"project:doka-labs/graph" = [[1142, 594], [1268, 548]]
-"project:doka-labs/workflows" = [[709, 697], [582, 684]]
-"project:doka-labs/scim" = [[1086, 781], [1072, 916]]
-"project:doka-labs/relational-lab" = [[1091, 697], [1218, 684]]
 
 [[imports]]
-id = "doka-labs"
-
-[imports.source]
-kind = "local"
 path = "organization.toml"
 
-[layout.radii]
-"domain:doka-labs" = 95
-"project:doka-labs/mysql" = 68
-"project:doka-labs/safe-migrations" = 68
-"project:doka-labs/nested-set" = 68
-"project:doka-labs/tabular" = 68
-"project:doka-labs/graph" = 68
-"project:doka-labs/workflows" = 68
-"project:doka-labs/scim" = 68
-"project:doka-labs/relational-lab" = 68
+[presentation]
+featured = ["project:doka-labs/mysql", "project:doka-labs/graph", "project:doka-labs/scim"]
+main_stack = ["C#", ".NET", "EF Core"]
+supporting_stack = ["MySQL", "MariaDB", "PostgreSQL", "SQLite", "SQL Server"]
 
-[layout.overrides]
-"domain:doka-labs" = [900, 599]
-"project:doka-labs/mysql" = [390, 375]
-"project:doka-labs/safe-migrations" = [900, 300]
-"project:doka-labs/nested-set" = [1410, 375]
-"project:doka-labs/tabular" = [194, 607]
-"project:doka-labs/graph" = [1606, 607]
-"project:doka-labs/workflows" = [390, 846]
-"project:doka-labs/scim" = [900, 904]
-"project:doka-labs/relational-lab" = [1410, 846]
+[[layout.hubs]]
+id = "doka-labs"
+at = [900, 599]
+size = 95
+project_size = 68
+slots = [
+  { at = [390, 375], curve = [[625, 457], [605, 315]] },
+  { at = [900, 300], curve = [[745, 408], [719, 293]] },
+  { at = [1410, 375], curve = [[1175, 457], [1195, 315]] },
+  { at = [1606, 607], curve = [[1142, 594], [1268, 548]] },
+  { at = [1410, 846], curve = [[1091, 697], [1218, 684]] },
+  { at = [900, 904], curve = [[1086, 781], [1072, 916]] },
+  { at = [390, 846], curve = [[709, 697], [582, 684]] },
+  { at = [194, 607], curve = [[658, 594], [532, 548]] },
+]
+

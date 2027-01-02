@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-85 -85 170 170" data-radius="68" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" color="#4de7c2" data-light-color="#087d69">
+  <g>
+    <circle cx="0" cy="0" r="67" fill="#080d18" data-light-fill="#f1f5f9" stroke="none" />
+  </g>
+  <g data-motion="orbit 46 0 reverse">
+    <path d="M53.584731 -41.86498A68 68 0 1 1 9.463771 -67.338229" fill="none" stroke="currentColor" stroke-width="1" opacity="0.65" stroke-linejoin="miter" stroke-dasharray="1 3.84" />
+    <path d="M47.280645 -36.939689A60 60 0 1 1 8.350386 -59.416084" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" />
+    <path d="M-30 -56.161524L-26.362693 -54.061524L-26.362693 -49.861524L-30 -47.761524L-33.637307 -49.861524L-33.637307 -54.061524Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="1.3" stroke-linecap="butt" />
+    <path d="M60 -4.2L63.637307 -2.1L63.637307 2.1L60 4.2L56.362693 2.1L56.362693 -2.1Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="1.3" stroke-linecap="butt" />
+    <path d="M30 47.761524L33.637307 49.861524L33.637307 54.061524L30 56.161524L26.362693 54.061524L26.362693 49.861524Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="1.3" stroke-linecap="butt" />
+    <path d="M-30 47.761524L-26.362693 49.861524L-26.362693 54.061524L-30 56.161524L-33.637307 54.061524L-33.637307 49.861524Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="1.3" stroke-linecap="butt" />
+    <path d="M-60 -4.2L-56.362693 -2.1L-56.362693 2.1L-60 4.2L-63.637307 2.1L-63.637307 -2.1Z" fill="#080d18" data-light-fill="#f1f5f9" stroke="currentColor" stroke-width="1.3" stroke-linecap="butt" />
+  </g>
+  <g>
+    <path d="M-40.78385 19.017822A45 45 0 0 1 31.819805 -31.819805" fill="none" stroke="#f472b6" data-light-stroke="#db2777" stroke-width="4.5" stroke-linejoin="miter" />
+    <path d="M40.78385 -19.017822A45 45 0 0 1 -31.819805 31.819805" fill="none" stroke="#f472b6" data-light-stroke="#db2777" stroke-width="4.5" stroke-linejoin="miter" />
+    <path d="M35.355339 -28.284271L23.334524 -31.819805L31.819805 -40.305087Z" fill="#f472b6" data-light-fill="#db2777" stroke="#f472b6" data-light-stroke="#db2777" stroke-width="1" stroke-linecap="butt" />
+    <path d="M-35.355339 28.284271L-23.334524 31.819805L-31.819805 40.305087Z" fill="#f472b6" data-light-fill="#db2777" stroke="#f472b6" data-light-stroke="#db2777" stroke-width="1" stroke-linecap="butt" />
+    <path d="M-19 -26H-23Q-28 -26 -28 -20V-8Q-28 0 -35 0Q-28 0 -28 8V20Q-28 26 -23 26H-19M19 -26H23Q28 -26 28 -20V-8Q28 0 35 0Q28 0 28 8V20Q28 26 23 26H19" fill="none" stroke="#c4afcb" data-light-stroke="#111827" stroke-width="3.5" />
+    <path d="M-10 21H10" fill="none" stroke="#c4afcb" data-light-stroke="#111827" stroke-width="3.5" />
+    <circle cx="0" cy="-16" r="8" fill="#f472b6" data-light-fill="#e5468d" stroke="#080d18" data-light-stroke="#f1f5f9" stroke-width="1.8" stroke-linecap="butt" />
+    <path d="M-15 11V4C-15 -5 -9 -7 0 -7C9 -7 15 -5 15 4V11Z" fill="#f472b6" data-light-fill="#e5468d" stroke="#080d18" data-light-stroke="#f1f5f9" stroke-width="1.8" stroke-linecap="butt" />
+  </g>
+</svg>

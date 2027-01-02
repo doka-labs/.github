@@ -34,7 +34,7 @@ private source or relax the organization profile's configured collection scope.
 
 Published assets, both managed READMEs, the complete Pages artifact, and retained history are
 public. Removing content from current configuration does not erase earlier history or Git commits.
-`docs/history/timeline.json` keeps project names permanently; separate migration recovery copies
+`docs/history/history.jsonl` keeps project names permanently; separate migration recovery copies
 require their own access control. Review all affected publication and recovery surfaces when
 withdrawing information.
 

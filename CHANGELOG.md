@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Upgrade the CLI, browser runtime and workflow pins to Sourcefield v0.4.0. The page can zoom out to
+  galaxies and technologies, and the replay moves from event to event.
+- Convert the manifest and the layout to the shorter configuration format and keep every icon as an
+  SVG file under `config/icons`.
+- Keep the history in one file with all published days.
+- List the nine released Scim packages without the planned mark.
+
+## Sourcefield v0.3.0 adoption
+
 - Upgrade the CLI, browser runtime and workflow pins to Sourcefield v0.3.0. The page becomes an
   interactive field with sections for projects, packages and activity.
 - State for each project what it is built with, integrates and supports.

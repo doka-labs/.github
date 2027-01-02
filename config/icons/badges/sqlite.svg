@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-85 -85 170 170" data-radius="68" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+  <g opacity="1">
+    <circle cx="48" cy="48" r="16" fill="#080d18" data-light-fill="#f1f5f9" stroke="none" stroke-width="1.2" opacity="1" fill-opacity="1" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="48" cy="48" r="14" fill="#080d18" data-light-fill="#f1f5f9" stroke="#94a3b8" data-light-stroke="#475569" stroke-width="1.8" opacity="1" fill-opacity="1" stroke-opacity="1" stroke-linecap="butt" stroke-linejoin="miter" />
+    <path d="M41.235 55.585Q44.515 48.615 54.355 40.005" fill="none" stroke="#94a3b8" data-light-stroke="#475569" stroke-width="1.1275" opacity="1" fill-opacity="1" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M43.285 51.895C40.62 49.845 41.44 45.95 44.925 42.67C48 39.8 51.895 39.185 55.175 39.595C54.765 43.9 52.92 46.975 49.64 49.435L47.385 49.64L48 51.075C46.36 51.895 44.72 52.305 43.285 51.895Z" fill="none" stroke="#94a3b8" data-light-stroke="#475569" stroke-width="1.1275" opacity="1" fill-opacity="1" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M44.925 49.845L43.49 46.565M46.975 47.18L45.745 43.49M49.025 44.925L48.41 41.44M44.925 49.845L47.59 50.255M46.975 47.18L50.665 47.385M49.025 44.925L52.715 44.515" fill="none" stroke="#94a3b8" data-light-stroke="#475569" stroke-width="0.7175" opacity="1" fill-opacity="1" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

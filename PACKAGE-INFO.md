@@ -6,7 +6,7 @@ artifacts. Captured inputs, generation records, generated ownership inventory, a
 support reproducible output. The generator's Rust workspace and implementation/build scripts belong
 in the upstream Sourcefield repository.
 
-The selected release `v0.3.0` at `c51beca58960549e3f05001dcc6afe998d1780bf` supplies a verified
+The selected release `v0.4.0` at `741909cbb23147dd360edc6316b79cb0f0a294f5` supplies a verified
 native CLI and matching complete browser runtime. A shared installation can serve multiple
 consumers. The lock records archive identities and digests; see [Setup](SETUP.md) and [Action
 pins](ACTION-PINS.md).
@@ -32,5 +32,4 @@ manifest, which generation restores from the locked release.
 
 Migration recovery preserves the original complete files and runtime outside the repository.
 Restore both snapshots and their matching generation record with the complete data/runtime set.
-The daily record in `docs/history/timeline.json` is permanent, while older full snapshots become
-weekly.
+`docs/history/history.jsonl` keeps every published state permanently.
